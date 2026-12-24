@@ -11,17 +11,18 @@ IDs: `Q`.
 
 ### <a name="q-01"></a>Q-01 Which modalities and tasks come first?
 Which data modalities and task families are `v1`, which are `planned` and which are `out`.
-- Blocks: the priority of most items, and the [use cases](use-cases.md).
+- Blocks: the priority of most items, the [use cases](use-cases.md), the formats read first ([DAT-01](features/data.md#dat-01)), the example datasets that follow the first ones ([DAT-34](features/data.md#dat-34)), and the default metrics of every task other than classification ([EVA-10](features/evaluation.md#eva-10)).
 
 ### <a name="q-02"></a>Q-02 How many lines may each use case take?
 The budget of user code of each canonical use case.
 - Blocks: the [use cases](use-cases.md), and the ergonomics requirements of [cross-cutting.md](cross-cutting.md).
 
-## To settle during the inventory
+## To settle by a measure
 
-### <a name="q-03"></a>Q-03 Which word for which instance?
-"Instance" names both an element of a [bag](glossary.md#bag) in multiple instance learning and an object found by instance segmentation, such as one nucleus.
-- Blocks: the [glossary](glossary.md#instance), and every item on either topic.
+### <a name="q-14"></a>Q-14 Does a run on a graphics card give the same digits twice by default?
+The same digits at each launch, with slower operations ([PyTorch](https://docs.pytorch.org/docs/stable/notes/randomness.html)), or the fastest ones, two launches then differing slightly.
+The cost of the first is still to be measured on a graphics card.
+- Blocks: [TRN-17](features/training.md#trn-17).
 
 ## To settle in the survey
 

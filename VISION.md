@@ -48,7 +48,8 @@ One that fits nowhere triggers a review of the design instead of a patch on the 
 ### Dependencies
 
 StoupyNet builds on very popular, actively maintained and stable projects, such as Lightning and timm, instead of rewriting what they already do well.
-It never takes a dependency for only one or two of its features.
+PyTorch is its only deep learning framework.
+It never makes everyone install a library for only one or two features: a part that needs one of its own, such as the hyperparameter search, installs it on request.
 
 ### Credit and licenses
 
