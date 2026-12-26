@@ -32,6 +32,7 @@ The user can fix the test set in advance, such as the slides of another centre o
 - A group that gets another name is drawn again. When the data holds an identifier that never changes, such as the one an image server gives ([IFC-03](../interfaces.md#ifc-03)), it takes the place of the name.
 - The proportions hold on average rather than exactly: 100 groups drawn at 20 % give about 16 to 24 test groups.
 - A class whose draw leaves a requested split empty moves into it the group whose draw comes closest, so that each requested split gets one group at least. The run lists the groups it moved, since such a group returns to its own split once its class grows.
+- Each label of a multi-label task and each class of a segmentation follows that same rule. Nothing else balances the draw, since weighing the other groups would move a group whenever they change.
 - Guarantees [INV-08](../invariants.md#inv-08).
 - Sources: HM, V, L ([Géron, 2022](https://github.com/ageron/handson-ml3), chapter 2). Priority: v1. Key behaviour.
 
@@ -52,9 +53,11 @@ The user can name groups that train every model of a run, those of the folds inc
 ### <a name="spl-01"></a>SPL-01 K folds, or one fold per group
 A cross-validation divides the training split into K parts, or into one part per group for leave-one-out, and each fold validates on one part after training on all the others.
 - K counts groups: 5 folds over 40 patients validate on 8 patients each, however many slides each patient has.
-- Asking for fewer than two folds, or for more folds than there are groups, stops with an error that states the limit, which the rarest class sets when the folds are stratified ([SPL-03](#spl-03)).
+- Asking for fewer than two folds, or for more folds than there are groups, stops with an error that states the limit, which the rarest class of a classification sets when the folds are stratified ([SPL-03](#spl-03)).
+- In a multi-label task or a segmentation, a label or a class held by fewer groups than there are folds only gives a warning that names it: the folds that hold none have no score for it, and one rare label never prevents scoring the others.
 - The folds refer to the [samples](../glossary.md#sample) of the training split without copying them, so a cross-validation holds the dataset in memory once, whatever K.
-- In leave-one-out, each fold also keeps out of its training one group of every other class, drawn from the seed. Otherwise the model that scores a group learned from one group fewer of its class, and scores that class lower: on 20 simulated groups, 6 of them positive, the pooled area under the ROC curve reads 0.44 for a true 0.60, and 0.58 with this balance ([Parker et al., 2007](https://doi.org/10.1186/1471-2105-8-326)).
+- In a leave-one-out of a regression, each fold also keeps out of its training the group whose absence brings the training mean closest to the mean of every group without passing it, or none when no group does ([Austin et al., 2025](https://arxiv.org/abs/2406.01652)). On 20 simulated groups, the pooled correlation reads -0.10 for a true 0.15, and 0.04 with this balance.
+- In a leave-one-out of a classification, each fold also keeps out of its training one group of every other class, drawn from the seed. Otherwise the model that scores a group learned from one group fewer of its class, and scores that class lower: on 20 simulated groups, 6 of them positive, the pooled area under the ROC curve reads 0.44 for a true 0.60, and 0.58 with this balance ([Parker et al., 2007](https://doi.org/10.1186/1471-2105-8-326)).
 - Guarantees [INV-01](../invariants.md#inv-01): every sample validates in exactly one fold.
 - Sources: TS, HM, L. Priority: v1.
 
@@ -68,13 +71,16 @@ A cross-validation divides the training split into K parts, or into one part per
 - Sources: TS, HM, V. Priority: v1. Key behaviour.
 
 ### <a name="spl-03"></a>SPL-03 Folds are stratified
-Each fold holds, for every class, the same number of groups as the other folds to within one, so that every fold keeps the label distribution of the training split.
+Every fold keeps the label distribution of the training split, counted in groups, so that each fold can be scored and compared with the others.
 - A group counts under its own [label](../glossary.md#label) ([EVA-06](evaluation.md#eva-06)).
+- In a classification, each fold holds, for every class, the same number of groups as the other folds to within one.
+- In a regression, the groups are ranked by value and each run of K neighbours spreads over the K folds, so every fold covers the whole range ([Sáez and Romero-Béjar, 2022](https://doi.org/10.3390/math10142538)). On 40 simulated groups in 5 folds, the mean R² of the folds reads 0.21 for a true 0.27, and -0.06 with folds drawn at random.
+- In a multi-label task, the groups that carry a label spread evenly over the folds, one label at a time from the rarest ([Sechidis et al., 2011](https://doi.org/10.1007/978-3-642-23808-6_10)). On 40 simulated groups, a fold lacks a label in 0.1 % of the cases, against 11 % at random.
+- In a segmentation, the classes that a group's masks hold spread the same way, whatever their area. On 40 simulated groups, no fold lacks the class, against 5.6 % at random.
 - The user can stratify on a finer key than the label, such as a grade or a subclass.
 - One fold per group draws nothing, so a group that holds every class, such as a centre, needs no label of its own there.
 - Stratifying reads the labels only, never the content of the samples, so it stays cheap on millions of [tiles](../glossary.md#tile).
-- Task: classification. Other tasks wait on [Q-04](../open-questions.md#q-04).
-- Sources: TS, HM. Priority: v1.
+- Sources: TS, HM, L. Priority: v1.
 
 ### <a name="spl-04"></a>SPL-04 Folds depend only on the groups, their labels and the seed
 The same groups, labels and seed always give the same folds, and another seed gives other folds.

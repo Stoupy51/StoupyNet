@@ -27,7 +27,7 @@ No group has samples on two sides of a split, nor on both sides of a fold.
 ### <a name="inv-03"></a>INV-03 Cutting groups differently leaves the folds unchanged
 Two runs whose samples cut the same groups differently, such as [views](glossary.md#view) at another scale or with another overlap, get the same folds from the same seed.
 - Broken, a search ranks its [trials](glossary.md#trial) on different validation data, and the best trial may only have drawn easier folds.
-- Kept by [SPL-04](features/splitting.md#spl-04).
+- Kept by [SPL-04](features/splitting.md#spl-04) and [EVA-06](features/evaluation.md#eva-06).
 - Sources: TS. Priority: v1.
 
 ### <a name="inv-06"></a>INV-06 Resampling stays on the training side

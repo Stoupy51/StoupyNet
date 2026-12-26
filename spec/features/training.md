@@ -206,7 +206,9 @@ On one machine, two runs with the same settings and the same seed train the same
 - A run always has a seed, recorded with it. It is the same one every time the user gives none, so the same command gives the same result.
 - The seed of the training is separate from the one of the splits and the folds ([SPL-04](splitting.md#spl-04)), so the same data can be trained on again with another seed, which tells how much of a score is luck.
 - Another machine or another version of the libraries can give other digits ([PyTorch](https://docs.pytorch.org/docs/stable/notes/randomness.html)), and the record says which ones the run had ([TRK-06](tracking.md#trk-06)).
-- On a graphics card, some operations give the same digits only in a slower version, and which of the two comes by default waits on [Q-14](../open-questions.md#q-14).
+- On a graphics card too, by default, for 8 to 9 % more training time, measured on ConvNeXt-Tiny and HoVer-Net with an RTX 3060. The user can turn this off.
+- An operation that has no repeatable version there runs all the same, and a warning names it, since two runs may then differ.
+- No search for the fastest convolutions runs by default: on ConvNeXt-Tiny, it gave other digits at each launch and saved no time.
 - Sources: TS, HM, L. Priority: v1.
 
 ### <a name="trn-18"></a>TRN-18 A run says how long it will take

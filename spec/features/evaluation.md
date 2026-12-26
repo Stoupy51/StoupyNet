@@ -44,9 +44,12 @@ The way the predictions of a group's samples combine is picked among several str
 - Sources: TS. Priority: v1. Key behaviour.
 
 ### <a name="eva-06"></a>EVA-06 A group's label comes from its samples' labels
-A group's [label](../glossary.md#label) derives from the labels of its samples: positive when one sample at least is positive in a binary task, the highest grade in an ordinal one.
+A group's [label](../glossary.md#label) derives from the labels of its samples: positive when one sample at least is positive in a binary task, the highest grade in an ordinal one, the mean value in a regression.
+- In a multi-label task, a group carries every label that one of its samples carries, and in a segmentation, every class that one of its masks holds.
 - Samples of one group that disagree on an unordered class stop with an error naming the group, unless the user gives the rule.
+- When the samples are views cut from an item, such as a slide, the label comes from the whole item, before it is cut, so another scale or overlap never changes it.
 - Folds stratify groups by this label ([SPL-03](splitting.md#spl-03)).
+- Guarantees [INV-03](../invariants.md#inv-03).
 - Sources: TS, HM, V. Priority: v1.
 
 ## Decision thresholds
