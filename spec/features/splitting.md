@@ -23,6 +23,7 @@ The user can fix the test set in advance, such as the slides of another centre o
 - Every model tested on it is then scored on the same groups, whatever the seed or the proportions of its own splits.
 - A listed slide brings every slide of its patient into the test set, and a listed name that matches no group stops with an error.
 - A class absent from the fixed test set stops with an error, instead of scoring the model on the classes it happens to hold.
+- In a multi-label task or a segmentation, an absent label or class only gives a warning that names it, and the test gives no score for it, since a set from another centre often lacks some.
 - The run then records a drawn test share of zero, so it never reports a proportion it did not apply.
 - Sources: TS, HM. Priority: v1.
 
