@@ -13,6 +13,7 @@ The training, validation and test splits are drawn group by group within each cl
 - The group kept whole is the one folds keep whole ([SPL-02](#spl-02)), such as the patient, and it counts under its own [label](../glossary.md#label) ([EVA-06](evaluation.md#eva-06)).
 - Each requested split gets one group at least, and a request that cannot be filled, such as three splits from two groups, stops with an error.
 - A class that holds no group stops with an error, instead of yielding an empty split that trains on nothing.
+- In a multi-label task or a segmentation, a label or a class that some groups hold, but fewer than there are requested splits, only gives a warning that names it and the splits left without it, as for the folds ([SPL-01](#spl-01)).
 - A validation share of zero holds no validation split, which a cross-validation then replaces ([SPL-01](#spl-01)).
 - Guarantees [INV-02](../invariants.md#inv-02): no group on two sides of a split.
 - Sources: TS, HM. Priority: v1.
@@ -32,7 +33,7 @@ The user can fix the test set in advance, such as the slides of another centre o
 - A group that gets another name is drawn again. When the data holds an identifier that never changes, such as the one an image server gives ([IFC-03](../interfaces.md#ifc-03)), it takes the place of the name.
 - The proportions hold on average rather than exactly: 100 groups drawn at 20 % give about 16 to 24 test groups.
 - A class whose draw leaves a requested split empty moves into it the group whose draw comes closest, so that each requested split gets one group at least. The run lists the groups it moved, since such a group returns to its own split once its class grows.
-- Each label of a multi-label task and each class of a segmentation follows that same rule. Nothing else balances the draw, since weighing the other groups would move a group whenever they change.
+- Each label of a multi-label task and each class of a segmentation follows that same rule, as far as its groups suffice ([SPL-05](#spl-05)). Nothing else balances the draw, since weighing the other groups would move a group whenever they change.
 - Guarantees [INV-08](../invariants.md#inv-08).
 - Sources: HM, V, L ([Géron, 2022](https://github.com/ageron/handson-ml3), chapter 2). Priority: v1. Key behaviour.
 
