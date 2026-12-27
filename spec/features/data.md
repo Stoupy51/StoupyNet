@@ -11,7 +11,7 @@ IDs: `DAT`.
 ### <a name="dat-01"></a>DAT-01 Any format, any structure
 StoupyNet recognises the file format and the structure of a dataset it is pointed at, and loads it with no further code.
 - Structure matters as much as format: a folder of images can hold one subfolder per class, pairs of images and masks, or the [tiles](../glossary.md#tile) of one slide.
-- The aim is every common way of storing data, images or not, and each one is an item with its own priority: images in folders ([DAT-43](#dat-43)), tiles named by their position ([IFC-01](../interfaces.md#ifc-01)), tables ([DAT-44](#dat-44)), then text, sound and signals ([DAT-45](#dat-45)). DICOM, NIfTI, whole slides, HDF5 and Zarr wait on [Q-01](../open-questions.md#q-01), and the survey of other frameworks completes the list.
+- The aim is every common way of storing data, images or not, and each one is an item with its own priority: images in folders ([DAT-43](#dat-43)), tiles named by their position ([IFC-01](../interfaces.md#ifc-01)), tables ([DAT-44](#dat-44)), whole slides ([DAT-46](#dat-46)), arrays in a file ([DAT-47](#dat-47)), DICOM images ([DAT-48](#dat-48)) and volumes ([DAT-49](#dat-49)), then text, sound and signals ([DAT-45](#dat-45)) and Zarr stores ([DAT-50](#dat-50)). The survey of other frameworks completes the list.
 - A format that needs a library of its own gives the command that installs it ([XC-14](../cross-cutting.md#xc-14)).
 - Folders that follow a naming of their own, such as `slide_*` for groups, are read once the user states that naming, with no renaming.
 - Sources: TS, V. Priority: v1.
@@ -48,6 +48,33 @@ A table, such as a CSV file, is read as a dataset whose rows are samples, once t
 
 ### <a name="dat-45"></a>DAT-45 Text, sound and signals
 Texts, recordings and signals are read as datasets.
+- Sources: V. Priority: planned.
+
+### <a name="dat-46"></a>DAT-46 Whole slides
+A whole slide, such as an SVS or an NDPI file, is read without being cut beforehand: its [views](../glossary.md#view) are built from the levels the file stores ([DAT-13](#dat-13)).
+- Tiles named by their position ([IFC-01](../interfaces.md#ifc-01)) are the naming of one pipeline, so without this item the cases that read slides serve only those who cut theirs that way.
+- The library that reads them is installed on request ([XC-14](../cross-cutting.md#xc-14)).
+- Modality: histology.
+- Sources: V, L. Priority: v1.
+
+### <a name="dat-47"></a>DAT-47 Arrays in a file
+A file that holds arrays, such as HDF5 or NPZ, is read as a dataset once the user names the array of the samples and the array of the [labels](../glossary.md#label).
+- An example dataset distributed this way, such as MedMNIST, is read like any other ([DAT-34](#dat-34)).
+- Sources: V. Priority: v1.
+
+### <a name="dat-48"></a>DAT-48 DICOM images
+A DICOM file is read as an image, and what it names, such as its patient and its study, is read as [metadata](../glossary.md#metadata).
+- The user can name the patient it gives as the group to keep whole ([SPL-10](splitting.md#spl-10)).
+- A series read as one volume is a sample of three dimensions ([DAT-49](#dat-49)).
+- Sources: V. Priority: v1.
+
+### <a name="dat-49"></a>DAT-49 Volumes
+A volume, such as a NIfTI file or a DICOM series, is read as a sample of three dimensions.
+- A model classifies a volume or segments it, and the items of these two tasks on volumes wait on [Q-01](../open-questions.md#q-01).
+- Sources: V. Priority: v1.
+
+### <a name="dat-50"></a>DAT-50 Zarr stores
+A Zarr store that holds a large image is read like a whole slide ([DAT-46](#dat-46)).
 - Sources: V. Priority: planned.
 
 ## Example datasets
