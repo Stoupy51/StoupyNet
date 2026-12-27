@@ -11,7 +11,7 @@ IDs: `DAT`.
 ### <a name="dat-01"></a>DAT-01 Any format, any structure
 StoupyNet recognises the file format and the structure of a dataset it is pointed at, and loads it with no further code.
 - Structure matters as much as format: a folder of images can hold one subfolder per class, pairs of images and masks, or the [tiles](../glossary.md#tile) of one slide.
-- The aim is every common way of storing data, images or not: JPEG, PNG, TIFF, DICOM, NIfTI, whole slides, HDF5 and Zarr, as well as tables, text, sound and signals. The survey of other frameworks completes the list, and [Q-01](../open-questions.md#q-01) says what comes first.
+- The aim is every common way of storing data, images or not, and each one is an item with its own priority: images in folders ([DAT-43](#dat-43)), tiles named by their position ([IFC-01](../interfaces.md#ifc-01)), tables ([DAT-44](#dat-44)), then text, sound and signals ([DAT-45](#dat-45)). DICOM, NIfTI, whole slides, HDF5 and Zarr wait on [Q-01](../open-questions.md#q-01), and the survey of other frameworks completes the list.
 - A format that needs a library of its own gives the command that installs it ([XC-14](../cross-cutting.md#xc-14)).
 - Folders that follow a naming of their own, such as `slide_*` for groups, are read once the user states that naming, with no renaming.
 - Sources: TS, V. Priority: v1.
@@ -37,6 +37,19 @@ The user says which labels of the data each class of the [task](../glossary.md#t
 - Task: classification.
 - Sources: HM. Priority: v1.
 
+### <a name="dat-43"></a>DAT-43 Images in folders
+A folder of JPEG, PNG or TIFF images is read as a dataset, each image being a [sample](../glossary.md#sample).
+- Sources: TS, HM. Priority: v1.
+
+### <a name="dat-44"></a>DAT-44 A table
+A table, such as a CSV file, is read as a dataset whose rows are samples, once the user names the column to predict.
+- A column that could hold classes, grades or a value to predict stops the run until the user names the [task](../glossary.md#task) ([DAT-02](#dat-02)).
+- Sources: V. Priority: v1.
+
+### <a name="dat-45"></a>DAT-45 Text, sound and signals
+Texts, recordings and signals are read as datasets.
+- Sources: V. Priority: planned.
+
 ## Example datasets
 
 ### <a name="dat-34"></a>DAT-34 Example datasets load by name
@@ -44,6 +57,7 @@ A few small public datasets load by their name and download themselves on first 
 - Some are medical, such as the breast ultrasounds of [MedMNIST](https://github.com/MedMNIST/MedMNIST) (CC BY 4.0, 0.6 MB, with official splits), and some are there for fun, such as [dogs, fried chicken and muffins](https://huggingface.co/datasets/lewtun/dog_food) that look alike (285 MB). The others follow the modalities and the tasks that [Q-01](../open-questions.md#q-01) puts first.
 - StoupyNet hosts none of them: each one comes from its own source, and names it with its licence and the publication to cite. One that states no licence says so before it downloads, so that the user decides.
 - It comes with the splits its authors published, when they did ([SPL-08](splitting.md#spl-08)).
+- It states what is independent in it, the groups its source gives or each sample when the source gives none, so a first run has nothing to say about it ([SPL-10](splitting.md#spl-10)).
 - An interrupted download starts again, and a file that differs from the published one is refused.
 - It is read like any other dataset ([DAT-01](#dat-01)), so the first example also shows how to read one's own data.
 - The heavy tests train on one of each kind ([XC-03](../cross-cutting.md#xc-03)).
@@ -63,7 +77,7 @@ A dataset gives the [label](../glossary.md#label) and the metadata of a sample w
 
 ### <a name="dat-05"></a>DAT-05 A dataset from another library works as it is
 A dataset from another library that yields pairs of an input and a label, such as an image folder of torchvision, works with StoupyNet without being rewritten.
-- Without groups or positions, group metrics and overlap weighting are skipped, and everything else works.
+- Without groups or positions, group metrics and overlap weighting are skipped, and everything else works, once the user has said what is independent in it ([SPL-10](splitting.md#spl-10)).
 - A dataset that yields anything else stops before the training, with an error that shows what it yields beside what StoupyNet reads.
 - Sources: TS. Priority: v1.
 
@@ -152,7 +166,7 @@ The area of a slide that holds tissue is measured in mm², so that a count of [o
 ### <a name="dat-20"></a>DAT-20 Only the regions annotated exhaustively are read
 When some regions of an image only were annotated exhaustively, the user marks them, and a view is read only when the part of it the model is scored on lies inside one.
 - Outside these regions, an object without annotation is unknown, and reading it as background teaches the model that real objects are background ([INV-10](../invariants.md#inv-10)).
-- An annotated image that marks no region counts as annotated throughout.
+- An annotated image that marks no region counts as annotated throughout, unless its annotations come from a review of predictions ([INF-11](inference.md#inf-11)), which says nothing of the rest of the image.
 - The regions of one image are groups nested in it ([EVA-02](evaluation.md#eva-02)), and folds keep the image or its patient whole ([SPL-02](splitting.md#spl-02)).
 - Task: segmentation.
 - Sources: TS, HM. Priority: v1.

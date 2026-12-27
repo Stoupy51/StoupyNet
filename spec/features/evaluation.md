@@ -45,7 +45,7 @@ The way the predictions of a group's samples combine is picked among several str
 
 ### <a name="eva-06"></a>EVA-06 A group's label comes from its samples' labels
 A group's [label](../glossary.md#label) derives from the labels of its samples: positive when one sample at least is positive in a binary task, the highest grade in an ordinal one, the mean value in a regression.
-- In a multi-label task, a group carries every label that one of its samples carries, and in a segmentation, every class that one of its masks holds.
+- In a segmentation, a group carries every class that one of its masks holds.
 - Samples of one group that disagree on an unordered class stop with an error naming the group, unless the user gives the rule.
 - When the samples are views cut from an item, such as a slide, the label comes from the whole item, before it is cut, so another scale or overlap never changes it.
 - Folds stratify groups by this label ([SPL-03](splitting.md#spl-03)).
@@ -152,6 +152,8 @@ A metric or a figure the user writes gets what the built-in ones get: every spli
 ### <a name="eva-14"></a>EVA-14 Predictions are scored without a run
 Predictions and labels, with their groups if they have any, are enough to get every metric, figure and interval of a final evaluation in one call.
 - They come from a notebook, from another library, or from the table a run saved ([EVA-22](#eva-22)).
+- Predictions do not tell where they come from, so their scores are named of unknown origin until the user says which split they are, and whether the model saw these groups ([TRK-03](tracking.md#trk-03)).
+- A metric read at a [decision threshold](../glossary.md#decision-threshold) takes the one the user gives, and a threshold learned on the scored predictions themselves is named as such ([INV-15](../invariants.md#inv-15)).
 - Predicted classes given without a score, such as the grades that several models settle in turn, get the metrics and the figures that need none.
 - No model, no training and no tracking server takes part.
 - Sources: TS, V. Priority: v1.
@@ -160,10 +162,12 @@ Predictions and labels, with their groups if they have any, are enough to get ev
 
 ### <a name="eva-15"></a>EVA-15 A score comes with its uncertainty
 > [!IMPORTANT]
-> Every score of a final evaluation comes with a 95% interval, which tells how far it could move had other groups been collected.
+> Every score of a final evaluation comes with a 95% interval, which tells how far it could move had other groups been collected, or with the reason it has none.
 - The interval comes from drawing whole groups again, of the highest level known, such as patients, since the samples of one group resemble each other. On 50 simulated slides of 100 views, an interval that draws views holds the true score 22% of the time, and one that draws slides 91%.
-- A perfect score on a few groups keeps a wide interval: five right answers out of five leave a true accuracy of 48% possible.
-- Two models are compared on the same draws of the same groups, so the interval of their difference tells whether the gap exceeds chance.
+- Each metric states the method of its interval and where that method holds. Drawing groups again cannot bound a perfect score, since five right answers out of five give 100% at every draw: an exact binomial bound does, and leaves a true accuracy of 48% possible.
+- A draw can leave a metric without a value, such as an area under the ROC curve without any positive, which 36% of the draws give with one positive among 40 groups. The run gives the share of such draws, and no interval when they are too many for it to mean anything.
+- An interval on out-of-fold scores says so, since folds that share training groups do not err independently ([Bates et al., 2021](https://arxiv.org/abs/2104.00673)).
+- Two models are compared on the same draws of the same groups, so the interval of their difference tells whether the gap exceeds chance, with the same limits on few groups.
 - The interval covers neither the randomness of the training nor a change of centre, and its documentation says so.
 - Cost: a thousand draws of the area under the ROC curve take 0.04 s on 500 slides and 10 s on 200,000 views, on one processor core.
 - Sources: HM, L ([Christodoulou et al., 2024](https://arxiv.org/abs/2409.17763), where one paper out of 221 gives such an interval). Priority: v1. Key behaviour.

@@ -102,13 +102,21 @@ One command opens a review page in a browser, which shows the objects found one 
 - Each object is outlined in the middle of its surroundings, at full size, and the next one is the nearest still to judge, so the eye has nothing to look for.
 - The verdicts are the classes the user gave a part ([DAT-22](data.md#dat-22)), and another key goes back to correct the last one.
 - A verdict is saved as soon as it is given, with the name of its expert, and a review closed at any moment resumes where it stopped.
-- Several experts review at once, and no object is shown to two of them unless the user asks for it, to measure how well they agree.
 - An object that an annotation already judges is not shown again.
+- A verdict judges the object shown and nothing around it: after a review, a zone that no expert examined stays unknown, never background ([INV-10](../invariants.md#inv-10)).
 - The verdicts are written as annotations that StoupyNet and QuPath read ([IFC-02](../interfaces.md#ifc-02)), so the next training learns from them as they are.
-- The expert installs nothing. The page answers on the user's own machine alone until the user opens it to others, each expert then having a password ([XC-13](../cross-cutting.md#xc-13)), since such images are often those of patients.
+- The page answers on the user's own machine alone, to one expert at a time, and takes no connection from another machine.
 - Checked by timing the change of object on an image that holds thousands of them.
 - Task: instance segmentation.
 - Sources: HM, V. Priority: v1.
+
+### <a name="inf-12"></a>INF-12 Several experts review from their own machines
+The user opens the review page ([INF-11](#inf-11)) to other machines, and several experts review at once.
+- No object is shown to two of them unless the user asks for it, to measure how well they agree.
+- The experts install nothing, and each has a password ([XC-13](../cross-cutting.md#xc-13)), since such images are often those of patients.
+- A page that answers to a network is a way in to those images: a flaw in the server of MLflow let anyone read the files of its machine ([CVE-2023-1177](https://nvd.nist.gov/vuln/detail/CVE-2023-1177)).
+- Task: instance segmentation.
+- Sources: HM, V. Priority: planned.
 
 ## Provenance
 

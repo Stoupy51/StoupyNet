@@ -21,7 +21,7 @@ The validation parts of a cross-validation partition its training split: each [s
 No group has samples on two sides of a split, nor on both sides of a fold.
 - A split has three sides, training, validation and test, and a fold has two, training and validation.
 - Broken, the score overrates the model: one that trained on views of a slide recognises the slide's other views.
-- Kept by [SPL-02](features/splitting.md#spl-02), [SPL-05](features/splitting.md#spl-05) and [INF-04](features/inference.md#inf-04).
+- Kept by [SPL-02](features/splitting.md#spl-02), [SPL-05](features/splitting.md#spl-05), [SPL-10](features/splitting.md#spl-10) and [INF-04](features/inference.md#inf-04).
 - Sources: TS, HM, V. Priority: v1.
 
 ### <a name="inv-03"></a>INV-03 Cutting groups differently leaves the folds unchanged
@@ -68,8 +68,9 @@ No decision of a [run](glossary.md#run) reads the test split: neither a [decisio
 - Sources: TS, V. Priority: v1.
 
 ### <a name="inv-15"></a>INV-15 A choice is not scored on the samples that made it
-A score is never computed on the samples that alone chose the epoch, the [decision threshold](glossary.md#decision-threshold) or the settings it is read at, unless its name says so.
+A score is never computed on the samples that alone chose the epoch, the [decision threshold](glossary.md#decision-threshold) or the settings it is read at, and one whose samples shared in that choice says so in its name.
 - In a cross-validation, what a fold is read at comes from all the folds or from the others, never from that fold alone.
+- A choice that all the folds made still flatters them. On 40 groups that hold no signal, the better of two opposite epochs is right for 56% of the groups on average, against 50% on new ones: the mean of max(K, 40 - K) / 40 for K right answers drawn at heads or tails.
 - Broken, a model that learned nothing seems to work: on groups that hold no signal, folds read each at their own best epoch give an area under the ROC curve of 0.87, and a threshold set on 40 groups gives these groups a balanced accuracy of 0.59, both worth 0.50 on new groups.
 - Kept by [EVA-07](features/evaluation.md#eva-07), [EVA-09](features/evaluation.md#eva-09), [TRN-07](features/training.md#trn-07), [SRH-02](features/search.md#srh-02) and [SRH-07](features/search.md#srh-07).
 - Sources: TS, L ([Cawley and Talbot, 2010](https://jmlr.org/papers/v11/cawley10a.html)). Priority: v1.
@@ -104,7 +105,7 @@ When the samples of a group overlap, every zone of the group carries the same we
 A sample whose [annotation](glossary.md#annotation) is missing never counts as negative, neither in training nor in a score, since nobody said that it holds nothing.
 - An image someone annotated and found empty is negative, and when the files do not tell the two cases apart, the user does.
 - Broken, positive samples train as negatives, and the scores count the right answers of the model as mistakes.
-- Kept by [DAT-19](features/data.md#dat-19) and [DAT-20](features/data.md#dat-20).
+- Kept by [DAT-19](features/data.md#dat-19), [DAT-20](features/data.md#dat-20) and [INF-11](features/inference.md#inf-11).
 - Sources: HM, V. Priority: v1.
 
 ## Models

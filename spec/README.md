@@ -64,6 +64,7 @@ A key behaviour, anything that significantly changes what a run does ([XC-01](cr
 - An item states a need, never a mechanism: no class, module or file name appears outside its sources.
 - One item holds one need, and two needs that can change independently are two items.
 - Each item links to the items it relies on, and the first mention of a glossary term in each file of items links to its definition.
+- A number in an item is either a threshold, which a test checks, or a measure, which names what it was taken on. A result that an item calls simulated is the output of a [simulation test](../TESTING.md#kinds-of-tests), which anyone runs again.
 - An item is never deleted: one that leaves the scope takes the priority `out` with its reason, so its ID is never reused.
 - No item is added, kept or dropped without the maintainers' agreement, once the case for and against has been made.
 

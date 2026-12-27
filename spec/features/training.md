@@ -173,11 +173,17 @@ The loss and the metrics of the training and validation splits are recorded at e
 ### <a name="trn-14"></a>TRN-14 A run uses the hardware it finds
 A run takes the graphics card when the machine has one and the processor otherwise, with the numerical precision that suits it, without the user naming either.
 - A device the user names and the machine lacks stops with an error listing those it has.
+- A run that asks for several graphics cards stops with an error ([TRN-25](#trn-25)).
 - A machine whose graphics card the installed PyTorch cannot use, as after a plain installation on Windows, says so with the command that fixes it, instead of training slowly without a word.
 - Reduced precision comes by default on a card that supports it, since it cuts the memory a network takes by nearly half ([Micikevicius et al., 2018](https://arxiv.org/abs/1710.03740)), and the user can refuse it.
 - The network can be compiled first, which pays off on a long training, and never changes what is learned beyond rounding.
 - The run records the device and the precision it used, then the load and the memory of the device along the way, which show when it waits for the data.
 - Sources: TS, HM, L. Priority: v1.
+
+### <a name="trn-25"></a>TRN-25 A run spreads over several graphics cards
+A run trains and evaluates on several graphics cards, and every sample still counts once in each score.
+- Spread without care, an evaluation reads some samples twice to fill its last batches ([Lightning](https://lightning.ai/docs/pytorch/stable/common/evaluation_intermediate.html)), which moves the scores and their intervals without any error.
+- Sources: L. Priority: planned.
 
 ## Interruptions and failures
 

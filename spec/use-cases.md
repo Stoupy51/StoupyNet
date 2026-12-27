@@ -17,8 +17,9 @@ What the user achieves, from which inputs, with which outputs.
 - Sources: V. Priority: v1.
 ```
 
-A line counts as a formatter leaves it on the screen, so a call that spreads its settings over five lines takes five.
+A line counts as a formatter leaves it on the screen at 135 columns, so a call that spreads its settings over five lines takes five.
 Imports, blank lines and the body of a part the user wrote, such as a network or a loss, are not counted.
+What a part has to declare before a run takes it counts, such as what a network reads ([TRN-03](features/training.md#trn-03)) or what a metric depends on ([EVA-13](features/evaluation.md#eva-13)).
 A budget of one command means no program at all.
 
 ## A first run
@@ -27,7 +28,8 @@ A budget of one command means no program at all.
 From the name of an example [dataset](glossary.md#dataset), or from a folder of images that holds one subfolder per class, the user gets a whole [run](glossary.md#run): a trained [model](glossary.md#model), its [metrics](glossary.md#metric) with their uncertainty, its figures, its explained [samples](glossary.md#sample) and its record.
 - Budget: 1 line of user code.
 - The same line reads the example and the user's own folder, so the first program also shows how to read one's own data.
-- Relies on: [DAT-01](features/data.md#dat-01), [DAT-34](features/data.md#dat-34), [TRN-01](features/training.md#trn-01), [TRN-10](features/training.md#trn-10), [TRN-14](features/training.md#trn-14), [EVA-10](features/evaluation.md#eva-10), [EVA-15](features/evaluation.md#eva-15), [EVA-16](features/evaluation.md#eva-16), [INT-04](features/interpretation.md#int-04), [TRK-02](features/tracking.md#trk-02), [TRK-07](features/tracking.md#trk-07), [XC-18](cross-cutting.md#xc-18).
+- For a folder of the user's, the line also says what is independent in it, which an example states itself ([SPL-10](features/splitting.md#spl-10)).
+- Relies on: [DAT-01](features/data.md#dat-01), [DAT-34](features/data.md#dat-34), [SPL-10](features/splitting.md#spl-10), [TRN-01](features/training.md#trn-01), [TRN-10](features/training.md#trn-10), [TRN-14](features/training.md#trn-14), [EVA-10](features/evaluation.md#eva-10), [EVA-15](features/evaluation.md#eva-15), [EVA-16](features/evaluation.md#eva-16), [INT-04](features/interpretation.md#int-04), [TRK-02](features/tracking.md#trk-02), [TRK-07](features/tracking.md#trk-07), [XC-18](cross-cutting.md#xc-18).
 - Sources: TS, V. Priority: v1.
 
 ### <a name="uc-02"></a>UC-02 A run with settings of the user's
@@ -64,8 +66,8 @@ From slides cut into [tiles](glossary.md#tile) and their [annotations](glossary.
 
 ### <a name="uc-07"></a>UC-07 A dataset from another library
 The user trains on a dataset built with another library, such as an image folder of torchvision, as it is.
-- Budget: 1 line of user code.
-- Relies on: [DAT-05](features/data.md#dat-05).
+- Budget: 1 line of user code, which says what is independent in it.
+- Relies on: [DAT-05](features/data.md#dat-05), [SPL-10](features/splitting.md#spl-10).
 - Sources: TS. Priority: v1.
 
 ## Tasks
@@ -90,34 +92,36 @@ From the outlines of the [objects](glossary.md#object) of one kind, the user tra
 
 ### <a name="uc-11"></a>UC-11 Data that is not an image
 From a table whose rows are samples, the user names the column to predict and gets the same run as from images.
-- Budget: 1 line of user code.
-- The documentation says that boosted trees usually score higher than a network on a table ([Grinsztajn et al., 2022](https://arxiv.org/abs/2207.08815)), so nobody reads this case as advice to train one there.
-- Relies on: [DAT-01](features/data.md#dat-01), [EVA-10](features/evaluation.md#eva-10).
+- Budget: 1 line of user code, which says what is independent among the rows.
+- A column that could hold classes, grades or a value to predict stops the run until the line names the task ([DAT-44](features/data.md#dat-44)).
+- The documentation says where a network stands on a table: boosted trees stay strong there with little tuning, and networks reach them with tuning and ensembles ([TabArena](https://arxiv.org/abs/2506.16791)), so nobody reads this case as advice to train a plain network there.
+- Relies on: [DAT-01](features/data.md#dat-01), [DAT-44](features/data.md#dat-44), [SPL-10](features/splitting.md#spl-10), [EVA-10](features/evaluation.md#eva-10).
 - Sources: V. Priority: v1.
 
 ## Taking control
 
 ### <a name="uc-12"></a>UC-12 A network of the user's
 The user trains a network they wrote in PyTorch, and gets all that a built-in one gets.
-- Budget: 1 line of user code, the network left out.
-- Relies on: [TRN-19](features/training.md#trn-19).
+- Budget: 2 lines of user code, the network left out: one says what it reads, the other trains it.
+- Relies on: [TRN-19](features/training.md#trn-19), [TRN-03](features/training.md#trn-03).
 - Sources: TS, HM, V. Priority: v1.
 
 ### <a name="uc-13"></a>UC-13 A loss, a metric or an augmentation of the user's
 The user gives a run a loss, a metric or a change of [augmentation](glossary.md#augmentation) they wrote as a function.
-- Budget: 1 line of user code for each, the function left out.
+- Budget: 1 line of user code for each, the function left out, and 1 more for what a metric declares.
 - Relies on: [TRN-10](features/training.md#trn-10), [EVA-13](features/evaluation.md#eva-13), [DAT-31](features/data.md#dat-31).
 - Sources: TS, V. Priority: v1.
 
 ### <a name="uc-14"></a>UC-14 The libraries underneath
 The user takes what StoupyNet built for a run and trains it with Lightning themselves, as [VISION.md](../VISION.md#a-few-lines-for-the-common-case-full-control-for-the-rest) promises.
 - Budget: 2 lines of user code.
+- From there on, what a run guarantees is the user's to keep: the folds that agree on one number of epochs ([TRN-07](features/training.md#trn-07)), the test split that no choice reads ([INV-04](invariants.md#inv-04)) and the run that goes on where it stopped ([TRN-15](features/training.md#trn-15)).
 - Sources: V. Priority: v1.
 
 ## After a training
 
 ### <a name="uc-15"></a>UC-15 A search over settings
-The user gives several values, or a range, to some settings of a run, and gets the ranked [trials](glossary.md#trial), the score to expect on new [groups](glossary.md#group) and the command that trains the best one.
+The user gives several values, or a range, to some settings of a run, and gets the ranked [trials](glossary.md#trial), the score to expect on new [groups](glossary.md#group) when the trials were listed in advance, and the command that trains the best one.
 - Budget: 2 lines of user code, or one command.
 - Relies on: [SRH-03](features/search.md#srh-03), [SRH-05](features/search.md#srh-05), [SRH-07](features/search.md#srh-07), [SRH-08](features/search.md#srh-08).
 - Sources: TS, HM, L. Priority: v1.
@@ -129,7 +133,7 @@ From the name of an experiment or of a run, the user gets its trained model back
 - Sources: TS, HM. Priority: v1.
 
 ### <a name="uc-17"></a>UC-17 Predictions scored without a run
-From predictions, labels and their groups, wherever they come from, the user gets every metric, figure and interval of a final evaluation.
+From predictions, labels and their groups, wherever they come from, the user gets every metric, figure and interval of a final evaluation that predictions alone allow, named of unknown origin until the user says where they come from.
 - Budget: 1 line of user code.
 - Relies on: [EVA-14](features/evaluation.md#eva-14).
 - Sources: TS, V. Priority: v1.

@@ -93,6 +93,7 @@ One command installs StoupyNet on Linux, Windows and macOS, and nothing has to b
 - Every library it uses is declared with the versions it works with, so none is there only because another one brought it.
 - A library that one part alone needs, such as the one behind the hyperparameter search, is installed on request with that part. Without it, that part stops with the command that installs it.
 - It takes Python 3.15 or later, which can load a library at its first use only ([PEP 810](https://peps.python.org/pep-0810/)), as [XC-12](#xc-12) asks. The notebooks of Google Colab run an earlier version ([versions](https://research.google.com/colaboratory/runtime-version-faq.html)), where it does not install.
+- Lightning declares no support for Python 3.15 ([PyPI](https://pypi.org/project/lightning/)), where it trains all the same: version 2.6.6 does with PyTorch 2.16.0 on Python 3.15.3, on Windows and a processor. The tests of StoupyNet are the only ones that cover the two together.
 - Checked on the three systems by an installation in an empty environment, followed by the light tests ([XC-02](#xc-02)).
 - Sources: TS, HM, V. Priority: v1.
 

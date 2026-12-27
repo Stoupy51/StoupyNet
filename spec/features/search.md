@@ -52,6 +52,7 @@ A trial that fails does not end the search, and a search that was stopped goes o
 A search gives, beside the score of its best trial, the score expected on new groups, corrected for the number of trials it was picked from.
 - The more trials there are and the fewer groups, the luckier the best one is: among 25 simulated trials on about fifty groups, it shows an area under the ROC curve of 0.82, and is worth 0.72 on new groups.
 - The correction trains nothing: it resamples the groups, picks the best trial on those drawn, and scores it on those left out ([Tsamardinos et al., 2018](https://doi.org/10.1007/s10994-018-5714-4)). On the same simulated trials, it gives 0.72.
+- It holds for trials listed in advance. When trials are drawn where the previous ones scored best ([SRH-03](#srh-03)), the groups left out already steered which trials exist, so the search names the corrected score a selection score, and promises nothing on new groups.
 - Without it, the score of the best trial is marked as optimistic.
 - Guarantees [INV-15](../invariants.md#inv-15).
 - Sources: HM, L. Priority: v1.

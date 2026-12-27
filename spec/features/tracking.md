@@ -62,7 +62,7 @@ Recording a run takes a small share of its time, and little space, whatever its 
 ## Reading scores
 
 ### <a name="trk-03"></a>TRK-03 The name of a score says where it comes from
-The name of every score says the part of the data it was computed on, the model that gave the predictions, the level and the threshold it was read at.
+The name of every score says the part of the data it was computed on, the model that gave the predictions, the level and the threshold it was read at, and whether its samples shared in a choice it is read at ([INV-15](../invariants.md#inv-15)).
 - Four parts are told apart: training, validation, out of fold and test. An [out-of-fold score](../glossary.md#out-of-fold-score) is never named a validation score, since no single model gave it.
 - The scores of each fold stay beside their mean, which comes with its spread and with the number of folds it covers ([INV-13](../invariants.md#inv-13)).
 - Guarantees [INV-16](../invariants.md#inv-16).

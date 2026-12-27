@@ -13,6 +13,6 @@ IDs: `Q`.
 Which data modalities and task families are `v1`, which are `planned` and which are `out`.
 - Settled: `v1` covers everything HistoMicIA and TilerSwift can do, and beyond them the classification of the rows of a table ([UC-11](use-cases.md#uc-11)) and the regression.
 - Settled: text, sound, signals, multi-label tasks and the detection of boxes are `planned`.
-- Left: spreading that over the priority of each item, and writing the items that tables and the regression need.
+- Left: spreading that over the priority of each item, writing the items that tables and the regression need, and the priority of DICOM, NIfTI, whole slides, HDF5 and Zarr ([DAT-01](features/data.md#dat-01)).
 - Blocks: the priority of most items, the formats read first ([DAT-01](features/data.md#dat-01)), the example datasets that follow the first ones ([DAT-34](features/data.md#dat-34)), and the default metrics of every task other than classification ([EVA-10](features/evaluation.md#eva-10)).
 

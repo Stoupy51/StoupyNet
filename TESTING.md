@@ -63,6 +63,7 @@ A behaviour that changes or leaves the spec takes its tests with it, in the same
 These kinds are expected, and the architecture settles how each one is organised:
 
 - **Invariant tests**, at least one per [invariant](spec/invariants.md).
+- **Simulation tests**, one per simulated result that the spec cites: each draws its data from a seed, states its number of repetitions, and gives the cited figure with its uncertainty.
 - **Contract tests**, run on every registered implementation of an extension point, so that a new loss or backbone is tested without anyone writing a test for it.
 - **Use-case tests**, each running a [canonical use case](spec/use-cases.md) end to end on tiny data.
 - **Numerical regression tests**, comparing a run with a fixed seed, on the CPU and a tiny input, against a stored result.
