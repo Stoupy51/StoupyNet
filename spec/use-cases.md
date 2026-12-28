@@ -173,7 +173,7 @@ The user opens a page where an expert judges the objects a model found, one key 
 ### <a name="uc-23"></a>UC-23 Two models compared
 From the names of two runs scored on the same test groups, the user gets the gap between their scores with its interval.
 - Budget: 1 line of user code, or one command.
-- Relies on: [EVA-15](features/evaluation.md#eva-15), [TRK-01](features/tracking.md#trk-01), [TRK-11](features/tracking.md#trk-11).
+- Relies on: [EVA-15](features/evaluation.md#eva-15), [TRK-01](features/tracking.md#trk-01), [TRK-11](features/tracking.md#trk-11), [TRK-13](features/tracking.md#trk-13).
 - Sources: V, L. Priority: v1.
 
 ### <a name="uc-24"></a>UC-24 A trained run scored on another cohort

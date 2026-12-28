@@ -19,6 +19,13 @@ The user gives a few labelled groups of another source, such as the slides of a 
 - The two thresholds stand side by side with the errors each one makes, since a wide gap points to images unlike those of the training ([DAT-33](data.md#dat-33)).
 - Sources: HM. Priority: planned.
 
+### <a name="inf-16"></a>INF-16 A model can leave a sample undecided
+The user can ask that a model give no answer where it cannot tell, and every score then comes with the share of the samples left undecided.
+- A score read on the decided samples alone rises as more of them are set aside, so it is never given without that share.
+- What sets a sample aside is learned as a decision threshold is ([EVA-07](evaluation.md#eva-07)), never on the test split ([INV-04](../invariants.md#inv-04)).
+- A set of classes that holds the right one at a rate the user chooses is one way to do it ([Angelopoulos and Bates, 2021](https://arxiv.org/abs/2107.07511)). That rate holds on average for new groups drawn like those it was learned on, and for no other source.
+- Sources: L. Priority: planned.
+
 ## Loading a trained model
 
 ### <a name="inf-03"></a>INF-03 A trained model comes back ready to predict
@@ -49,6 +56,23 @@ A trained model reads new groups that have no label, and writes one row for each
 - No metric is computed, and nothing asks for a label.
 - A new group that bears the name of one already predicted is predicted anew, since a stored prediction follows what it came from and never a name ([INV-09](../invariants.md#inv-09)).
 - Sources: TS, HM. Priority: v1.
+
+## Other machines, other programs
+
+### <a name="inf-14"></a>INF-14 A trained run moves to another machine
+One command gathers a trained run into a single file, and another machine predicts from it as the first one does ([INF-03](#inf-03)).
+- It carries the model, everything its predictions depend on and the record of its run ([TRK-06](tracking.md#trk-06)), so nothing is given again.
+- Nothing that names a person leaves with it unless the user says so ([XC-21](../cross-cutting.md#xc-21)). It still tells whether it saw a group shown to it ([INF-02](#inf-02)), and nobody reads from it the names of the groups it saw.
+- It says which weights it started from and what their licence allows ([TRN-04](training.md#trn-04)), since that licence follows the model.
+- Reading it never runs code ([XC-05](../cross-cutting.md#xc-05)). A model whose network the user wrote ([TRN-19](training.md#trn-19)) thus needs that code on the other machine, and stops with the name of what is missing.
+- A later version of StoupyNet reads it ([XC-15](../cross-cutting.md#xc-15)).
+- Sources: V. Priority: v1.
+
+### <a name="inf-15"></a>INF-15 A trained model is exported for a program without Python
+A trained model is written in a format that programs without Python read, such as ONNX, with what it reads and its decision thresholds beside it.
+- The export is compared with the model on samples of its run, and a gap beyond rounding stops it.
+- What surrounds the network stays to be done by the program that reads it, and the export lists it: how the samples are cut and prepared, and how the predictions of a group combine ([INF-03](#inf-03)).
+- Sources: L. Priority: planned.
 
 ## Maps of a whole image
 
@@ -135,4 +159,20 @@ A trained model keeps the list of the [groups](../glossary.md#group) it trained 
 - A prediction on a group the model saw says so.
 - A combination of models checks that list before being scored ([INV-07](../invariants.md#inv-07)).
 - Sources: HM, V. Priority: v1.
+
+### <a name="inf-17"></a>INF-17 New data unlike the training data is named
+When a trained model predicts on new groups, it says when they differ from those it trained on, since its scores were measured on data like these alone.
+- A model that detects pneumonia read an area under the ROC curve of 0.931 on new images of the hospitals it trained on, and of 0.815 on those of another one ([Zech et al., 2018](https://doi.org/10.1371/journal.pmed.1002683)).
+- It compares what needs no label: the resolution ([DAT-13](data.md#dat-13)), the colours ([DAT-33](data.md#dat-33)) and the features the model gives.
+- It names the gap and decides nothing: the predictions are written all the same.
+- With a few labels of the new source, the threshold is learned again ([INF-10](#inf-10)).
+- Sources: L. Priority: planned.
+
+## What to annotate next
+
+### <a name="inf-18"></a>INF-18 A run says which groups to annotate next
+From groups without labels, a trained model ranks those whose annotation it expects to learn most from.
+- Groups a model chose are no sample of the new data: they never make a test set, and their scores stand apart ([EVA-24](evaluation.md#eva-24)).
+- The ranking is compared with a draw at random on the user's own data: under equal settings, the published ways of choosing gain inconsistently over such a draw, and little or nothing under strong regularisation ([Munjal et al., 2022](https://arxiv.org/abs/2002.09564)).
+- Sources: L. Priority: planned.
 

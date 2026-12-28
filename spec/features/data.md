@@ -403,6 +403,16 @@ Two samples or two groups that hold the same image under different names, such a
 - Exact copies are found by default, and images that only look alike on request.
 - Sources: HM, L. Priority: planned.
 
+### <a name="dat-54"></a>DAT-54 A source that tells the label is reported
+When a category the user declared, such as the centre or the scanner of each sample ([EVA-20](evaluation.md#eva-20)), tells the label by itself, the run says so before any training.
+- A model can then learn the source instead of the subject. On chest radiographs of two hospitals where pneumonia marked 34.2% and 1.2% of the images, sorting by hospital alone reached an area under the ROC curve of 0.861 ([Zech et al., 2018](https://doi.org/10.1371/journal.pmed.1002683)).
+- The source shows in the image itself: the centre that sent a slide of TCGA is recognised from it, the usual corrections of colour applied ([Howard et al., 2021](https://doi.org/10.1038/s41467-021-24698-1)).
+- For each category, the run gives the score of a rule that reads the category alone, beside the one of the rule that reads nothing ([EVA-27](evaluation.md#eva-27)).
+- A category whose every value holds a single class is named first, since nothing then tells the subject from the source.
+- It reads the labels and the metadata alone ([DAT-04](#dat-04)), so it decodes no image.
+- The message gives the two ways on: folds that keep each source whole ([SPL-02](splitting.md#spl-02)), and the errors read source by source ([EVA-20](evaluation.md#eva-20)).
+- Sources: L. Priority: v1.
+
 ### <a name="dat-27"></a>DAT-27 Samples can be looked at before training
 Before training, the user can get a sheet of samples exactly as the model will read them, each with its label, its position and the annotated zones it crosses.
 - A wrong scale, a swapped label or a shifted annotation shows there in seconds, before hours of training.

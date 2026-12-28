@@ -49,6 +49,12 @@ A model the user wrote, or takes from another library, becomes a backbone with a
 - A model already built is accepted as it is, and the run then says that its record alone cannot build it again.
 - Sources: TS, V. Priority: v1.
 
+### <a name="trn-34"></a>TRN-34 A backbone learns first from images without labels
+The user trains a backbone on their own images without any label, and it then starts a model like any other ([TRN-02](#trn-02)).
+- On pathology images, a backbone trained this way on images of the field scores above one trained on ImageNet, with few labels too ([Kang et al., 2023](https://arxiv.org/abs/2212.04690)).
+- The groups it read count as seen by every model it starts ([INV-07](../invariants.md#inv-07)), so a test group among them is named.
+- Sources: L. Priority: planned.
+
 ## Networks
 
 ### <a name="trn-19"></a>TRN-19 The user trains a network of their own
@@ -185,6 +191,11 @@ A run trains and evaluates on several graphics cards, and every sample still cou
 - Spread without care, an evaluation reads some samples twice to fill its last batches ([Lightning](https://lightning.ai/docs/pytorch/stable/common/evaluation_intermediate.html)), which moves the scores and their intervals without any error.
 - Sources: L. Priority: planned.
 
+### <a name="trn-35"></a>TRN-35 A run is sent to a computing cluster
+StoupyNet sends a run to the scheduler of a computing cluster and follows it there.
+- Out of the scope, since a scheduler launches a run as it is: a run is a plain program or a command ([XC-18](../cross-cutting.md#xc-18), [XC-08](../cross-cutting.md#xc-08)), runs launched together stay apart ([TRK-05](tracking.md#trk-05)), and one the scheduler stopped goes on when it is launched again ([TRN-15](#trn-15)).
+- Sources: L. Priority: out.
+
 ## Interruptions and failures
 
 ### <a name="trn-15"></a>TRN-15 An interrupted run continues where it stopped
@@ -221,6 +232,13 @@ On one machine, two runs with the same settings and the same seed train the same
 While a run goes on, one bar gives the time left for the whole of it, folds, final model and evaluation included, beside the latest losses.
 - Outside a terminal, such as in a log file, it becomes a line from time to time.
 - Sources: TS. Priority: v1.
+
+### <a name="trn-33"></a>TRN-33 A run fits in a time the user gives
+The user gives a run the time it may take, and the run trains as well as it can within it.
+- It says before training what it shortens, such as the number of epochs, and drops neither a fold nor a check of its protocol to fit ([SPL-14](splitting.md#spl-14)).
+- The same command then trains another model on a faster machine, which the record says ([TRK-06](tracking.md#trk-06)).
+- AutoGluon trains its models within such a limit ([documentation](https://auto.gluon.ai/stable/api/autogluon.tabular.TabularPredictor.fit.html)).
+- Sources: L. Priority: planned.
 
 ## Rehearsal
 

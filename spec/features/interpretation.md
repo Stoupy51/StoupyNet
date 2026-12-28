@@ -46,6 +46,12 @@ A run ends with one page of explained samples per class: its surest right answer
 - The samples of the test split have a page of their own, made with the others and one click away. It opens on the reminder that a model changed after reading it is tuned on the test ([INV-04](../invariants.md#inv-04)).
 - Sources: TS, HM, L. Priority: v1.
 
+### <a name="int-05"></a>INT-05 A map of the features of all the samples
+All the samples of a run are drawn as points on a plane from the features the model gives them, coloured by class or by source.
+- Out of the scope, since bringing hundreds of features down to two distorts the distances between the samples ([Chari and Pachter, 2023](https://doi.org/10.1371/journal.pcbi.1011288)), so a cluster or a gap on that plane can come from the drawing.
+- What such a map is looked at for comes with a number: a source that tells the label ([DAT-54](data.md#dat-54)) and the errors of each source ([EVA-20](evaluation.md#eva-20)).
+- Sources: L. Priority: out.
+
 ## Groups read whole
 
 ### <a name="int-01"></a>INT-01 The map of a group's answer says which class each part supports

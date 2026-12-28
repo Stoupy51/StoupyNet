@@ -79,3 +79,9 @@ A setting that only turns the outputs of a trained [model](../glossary.md#model)
 - The score of the value kept is marked as optimistic, since the groups that chose it also score it ([INV-15](../invariants.md#inv-15)).
 - Sources: HM. Priority: v1.
 
+### <a name="srh-09"></a>SRH-09 A learning rate and a batch size found before training
+A short trial before the training picks its learning rate ([Smith, 2017](https://arxiv.org/abs/1506.01186)), or the largest batch the memory holds.
+- Out of the scope, since the default recipe gives a rate for each way a model trains ([TRN-10](training.md#trn-10)), a search compares rates on the score that ranks ([SRH-03](#srh-03)), and a batch larger than the memory already trains ([TRN-12](training.md#trn-12)).
+- A batch size found on each machine would make one command train another model on another machine ([TRN-17](training.md#trn-17)).
+- Sources: L. Priority: out.
+

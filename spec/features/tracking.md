@@ -47,6 +47,15 @@ The user can open a run of their own and record in it the scores, figures, table
 - It is found, compared and ranked like the others ([TRK-04](#trk-04)).
 - Sources: TS, HM. Priority: v1.
 
+### <a name="trk-12"></a>TRK-12 A run writes the paragraph of its methods
+A run ends with a text that says how its result was obtained, ready for the methods of a publication: its data, its protocol, its model, its training and its evaluation.
+- Every sentence comes from the record ([TRK-06](#trk-06)): what is independent ([SPL-10](splitting.md#spl-10)), the protocol ([SPL-14](splitting.md#spl-14)), what the splits held ([EVA-21](evaluation.md#eva-21)), the weights the model started from and their licence ([TRN-04](training.md#trn-04)), the recipe ([TRN-10](training.md#trn-10)), how each threshold was learned ([EVA-07](evaluation.md#eva-07)) and each uncertainty computed ([EVA-15](evaluation.md#eva-15)), the seeds and the versions.
+- It cites the paper of each published method the run applied ([EXT-01](../extensions.md#ext-01)).
+- It follows the items of [TRIPOD+AI](https://doi.org/10.1136/bmj-2023-078378) and of [CLAIM](https://doi.org/10.1148/ryai.240300) that a run can know, and lists those only the author knows, such as how the patients were recruited.
+- It states nothing the run did not do, and a choice the run made by default is written as plainly as one of the user's.
+- It holds nothing that names a person ([XC-21](../cross-cutting.md#xc-21)).
+- Sources: V, L. Priority: v1.
+
 ### <a name="trk-07"></a>TRK-07 Recording needs no server
 Runs are recorded in a local folder until the user names a server, and a server that stops answering makes a run lose nothing.
 - A server that does not answer at the start stops the run at once, before any training.
@@ -94,4 +103,10 @@ Beside each test score, the run says how many runs were already scored on the sa
 Comparing runs on their test scores says when their test [groups](../glossary.md#group) differ, since the gap may then come from the groups drawn rather than from the models.
 - Runs drawn with the same seed share their splits ([SPL-07](splitting.md#spl-07)), and a fixed test set ([SPL-06](splitting.md#spl-06)) holds them for good.
 - Sources: HM, V. Priority: v1.
+
+### <a name="trk-13"></a>TRK-13 A gap between two runs compares two trained models
+The gap between the scores of two runs compares the two models they trained, and the comparison says that it does not rank their recipes.
+- Its interval covers the draw of the test groups ([EVA-15](evaluation.md#eva-15)), and not what another training of the same recipe would give: the samples drawn, the first weights and the choice of the hyperparameters each move a score markedly ([Bouthillier et al., 2021](https://arxiv.org/abs/2103.03098)).
+- The seed of a training is a setting of its own ([TRN-17](training.md#trn-17)), so training each recipe again under other seeds tells how much of the gap the training alone moves.
+- Sources: L. Priority: v1.
 

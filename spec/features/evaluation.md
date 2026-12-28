@@ -103,6 +103,13 @@ The measure that grades a slide can be the density of its densest area, of a siz
 - Task: ordinal classification. Modality: histology.
 - Sources: HM, L. Priority: planned.
 
+### <a name="eva-30"></a>EVA-30 Announced probabilities are corrected
+The user can ask that the probabilities of a model be corrected until they match what happens ([EVA-17](#eva-17)), and the model then carries that correction as it carries its thresholds ([INF-01](inference.md#inf-01)).
+- It is learned on the validation side or out of fold, never on the test split ([INV-04](../invariants.md#inv-04)), and the samples that taught it are marked in the scores it changes ([INV-15](../invariants.md#inv-15)).
+- Dividing the outputs of a network by one learned number is often enough, and leaves the class it decides unchanged ([Guo et al., 2017](https://arxiv.org/abs/1706.04599)).
+- The figure of [EVA-17](#eva-17) shows the probabilities before and after.
+- Sources: L. Priority: planned.
+
 ## Metrics
 
 ### <a name="eva-10"></a>EVA-10 Each task comes with its metrics
