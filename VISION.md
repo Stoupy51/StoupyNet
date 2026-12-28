@@ -2,6 +2,7 @@
 # 🧭 StoupyNet vision
 
 StoupyNet aims to train any model, on any data, for any task, in a few lines of code, and to make every new method from the literature easy to add.
+Its shortest program already runs the rigorous experiment.
 Every design decision is weighed against the principles below.
 
 ## 🎯 Goal

@@ -18,6 +18,28 @@ IDs: `SPL`.
 - Guarantees [INV-02](../invariants.md#inv-02).
 - Sources: V, L. Priority: v1. Key behaviour.
 
+## Without a setting
+
+### <a name="spl-13"></a>SPL-13 Five folds when the user sets nothing
+> [!IMPORTANT]
+> A run that sets nothing about its splits cross-validates in 5 stratified folds that keep each group whole, draws neither a validation split nor a test split, and trains its final model on all the data.
+- It holds at every size of the data, for three reasons. A test split drawn once a dataset has grown is made of groups that earlier runs trained on. Runs that follow two protocols are never ranked together ([TRK-04](tracking.md#trk-04)). A test share drawn by default could never be lowered, since that moves test groups into training for everyone who never wrote it ([INV-08](../invariants.md#inv-08)).
+- A class that holds fewer than 5 groups stops the run before any training, with the number of groups of each class and the two ways on: fewer folds, or one fold per group ([SPL-01](#spl-01)). Three positive groups, all found, still leave a sensitivity of 29% possible.
+- Splits the user gives, and those of an example dataset, are taken as they are ([SPL-08](#spl-08), [DAT-34](data.md#dat-34)).
+- The number of folds, the validation share and the test share each win for their own part: a test share keeps 5 folds on the rest ([SPL-06](#spl-06)), and a validation share takes the place of the folds ([TRN-08](training.md#trn-08)).
+- A validation share alone gives no final score, since it chose the epoch ([INV-15](../invariants.md#inv-15)). One training keeps a final score with a validation share and a test share together, or with a number of epochs set in advance and a test share alone.
+- Five rather than ten: out-of-fold scores cover the same groups whatever the number of folds, and ten folds double the cost. Three folds vary too much ([scikit-learn](https://scikit-learn.org/stable/whats_new/v0.20.html)).
+- It costs 6 trainings to launch, and at most 5 times the computation of a full one, since each fold reads four fifths of the data.
+- Sources: V, L. Priority: v1. Key behaviour.
+
+### <a name="spl-14"></a>SPL-14 A run states its protocol before it trains
+Before its first epoch, a run says what it holds independent, the groups of each class in each fold or split, those it moved ([SPL-07](#spl-07)), what will choose the epoch and the threshold, what it costs in trainings, and the line that keeps or changes all of it.
+- It says which protocol applies and why: the one of [SPL-13](#spl-13), the splits the user gave, or those of the authors of an example.
+- Without a test split, it says that the model it keeps, trained on every group, is scored by no score, and offers to set a test aside now: one asked for later holds groups that earlier runs trained on.
+- After its first steps, it gives the time the whole run takes on this machine ([TRN-18](training.md#trn-18)), and what one training with a validation share and a test share would take instead.
+- A run whose protocol differs from the previous run of its experiment says so.
+- Sources: V. Priority: v1.
+
 ## Training, validation and test splits
 
 ### <a name="spl-05"></a>SPL-05 Splits are drawn per group, class by class
@@ -44,7 +66,7 @@ The user can fix the test set in advance, such as the slides of another centre o
 > The split a group lands in follows from its name and the seed alone, so adding or removing other groups never moves it.
 - No order of the names, such as the arrival order of the slides, can bias the draw.
 - A group that gets another name is drawn again. When the data holds an identifier that never changes, such as the one an image server gives ([IFC-03](../interfaces.md#ifc-03)), it takes the place of the name.
-- The proportions hold on average rather than exactly: 100 groups drawn at 20 % give about 16 to 24 test groups.
+- The proportions hold on average rather than exactly: 100 groups drawn at 20 % give 12 to 28 test groups in 97 % of the draws.
 - A class whose draw leaves a requested split empty moves into it the group whose draw comes closest, so that each requested split gets one group at least. The run lists the groups it moved, since such a group returns to its own split once its class grows.
 - Each class of a segmentation follows that same rule, as far as its groups suffice ([SPL-05](#spl-05)). Nothing else balances the draw, since weighing the other groups would move a group whenever they change.
 - Guarantees [INV-08](../invariants.md#inv-08).

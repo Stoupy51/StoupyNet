@@ -72,6 +72,8 @@ The name of every score says the part of the data it was computed on, the model 
 Beside each test score, the run says how many runs were already scored on the same test [groups](../glossary.md#group).
 - Every reading lets the next choice follow the test set, so the best of many test scores is too high ([Dwork et al., 2015](https://doi.org/10.1126/science.aaa9375)): out of 20 simulated runs that learned nothing, the best has an area under the ROC curve of 0.70 on 30 test groups, and of 0.61 on 100.
 - The count covers every run recorded in the same place, whatever its experiment.
+- Beside an out-of-fold score, the run says the same of the runs already ranked on the same groups ([TRK-04](#trk-04)), which wear that score the same way.
+- A count of zero says that no recorded run read this test, never that its groups are new: the run also says how many of them an earlier recorded run trained on.
 - Sources: HM, L. Priority: v1.
 
 ## Comparing runs

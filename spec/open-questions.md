@@ -7,14 +7,6 @@ Questions the spec cannot settle alone, each with what it blocks.
 An answered question leaves this file, and its answer goes into the items it concerns.
 IDs: `Q`.
 
-## To settle in the vision interview
-
-### <a name="q-16"></a>Q-16 In which order does the first version come out?
-Which items of priority `v1` a first release holds, and which ones follow before version 1.0.
-- Settled: every item of priority `v1` stays `v1`, without going through them one by one.
-- Left: the items of the first release, and the order of the others.
-- Blocks: nothing in the spec. The architecture needs it before its first code.
-
 ## To settle by a measure
 
 ### <a name="q-15"></a>Q-15 Which default classifies a volume?

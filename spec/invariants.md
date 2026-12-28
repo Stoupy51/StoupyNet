@@ -68,7 +68,8 @@ No decision of a [run](glossary.md#run) reads the test split: neither a [decisio
 - Sources: TS, V. Priority: v1.
 
 ### <a name="inv-15"></a>INV-15 A choice is not scored on the samples that made it
-A score is never computed on the samples that alone chose the epoch, the [decision threshold](glossary.md#decision-threshold) or the settings it is read at, and one whose samples shared in that choice says so in its name.
+No score of a final evaluation is computed on the samples that alone chose the epoch, the [decision threshold](glossary.md#decision-threshold) or the settings it is read at, and one whose samples shared in that choice says so in its name.
+- What a validation split scores at the epoch or the threshold it chose alone follows the training and can rank runs ([TRK-04](features/tracking.md#trk-04)), marked as optimistic ([EVA-07](features/evaluation.md#eva-07)), and stays out of the final evaluation.
 - In a cross-validation, what a fold is read at comes from all the folds or from the others, never from that fold alone.
 - A choice that all the folds made still flatters them. On 40 groups that hold no signal, the better of two opposite epochs is right for 56% of the groups on average, against 50% on new ones: the mean of max(K, 40 - K) / 40 for K right answers drawn at heads or tails.
 - Broken, a model that learned nothing seems to work: on groups that hold no signal, folds read each at their own best epoch give an area under the ROC curve of 0.87, and a threshold set on 40 groups gives these groups a balanced accuracy of 0.59, both worth 0.50 on new groups.
