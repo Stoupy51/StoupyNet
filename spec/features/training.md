@@ -232,3 +232,55 @@ Before a long run, the user rehearses all of it in seconds, from reading the dat
 - [Lightning](https://lightning.ai/docs/pytorch/stable/debug/debugging_basic.html) runs a few batches of each stage the same way, but records and saves nothing, so what fails there goes unseen.
 - Sources: TS, L. Priority: v1.
 
+## Tables
+
+### <a name="trn-26"></a>TRN-26 A table trains a published network
+A run on a table that names no network trains a perceptron with the published settings of RealMLP, the preparation of its columns included ([Holzmüller et al., 2024](https://arxiv.org/abs/2407.04491)).
+- The network is written in StoupyNet, since the package of its authors does not load with the latest PyTorch (pytabkit 1.8.0 with PyTorch 2.16.0), and a heavy test compares the two on one table, as for a published augmentation ([DAT-30](data.md#dat-30)).
+- Its settings were tuned on tables of 1,000 to 500,000 rows, and the summary says when a table is smaller.
+- A network whose weights forbid some uses, such as TabPFN, goes by its name with its licence ([TRN-04](#trn-04)), never by default.
+- Modality: table.
+- Sources: L. Priority: v1.
+
+### <a name="trn-27"></a>TRN-27 Simple models train beside the network of a table
+Beside each score on a table stand the scores of a linear model and of boosted trees, trained on the same folds.
+- They answer the reader who asks whether a network is needed at all: trees stay strong on tables ([TabArena](https://arxiv.org/abs/2506.16791)), and a linear model matches learned ones on many clinical tables ([Christodoulou et al., 2019](https://doi.org/10.1016/j.jclinepi.2019.02.004)).
+- Both come from scikit-learn, installed with the tables on request, and take about a second for the first and two for the second where the network takes minutes.
+- Their own stopping rule, which draws rows without the groups, is turned off ([INV-18](../invariants.md#inv-18)).
+- The run keeps their scores and their predictions, never the models: a model that is not a network is scored through its predictions ([EVA-14](evaluation.md#eva-14)).
+- Modality: table.
+- Sources: L. Priority: v1.
+
+## Volumes
+
+### <a name="trn-28"></a>TRN-28 A volume is segmented by a network of StoupyNet's own
+A run that segments volumes and names no network trains a residual U-Net from random weights, under a name of its own that cites nnU-Net and lists where it departs from it ([Isensee et al., 2021](https://doi.org/10.1038/s41592-020-01008-z), [2024](https://arxiv.org/abs/2404.09556)).
+- It is written in StoupyNet, since the usual library of such networks does not load with the latest PyTorch (MONAI 1.6.2 with PyTorch 2.16.0).
+- What it sets from the data is learned on the training side alone ([INV-18](../invariants.md#inv-18)), and nothing follows from the machine, so one call trains the same network on two computers.
+- No augmentation is on by default ([DAT-28](data.md#dat-28)): the summary names the setting drawn from nnU-Net, which one word turns on, without its mirror, since a flip can swap left and right under a label that tells them apart.
+- Its use case states how long it trains, and no score of nnU-Net is promised: the reference trains 1,000 epochs of 250 steps for each fold. The predictions of nnU-Net are scored with the protocol of StoupyNet ([EVA-14](evaluation.md#eva-14)).
+- Task: segmentation.
+- Sources: L. Priority: v1.
+
+### <a name="trn-29"></a>TRN-29 A volume is classified
+A volume is classified through its slices read together as a group ([TRN-20](#trn-20)), or by a network of three dimensions, and [Q-15](../open-questions.md#q-15) says which one a run takes when it names none.
+- Read as a group, the slices take a pretrained backbone and say which ones made the answer ([INT-01](interpretation.md#int-01)), but lose their order.
+- Task: classification.
+- Sources: L. Priority: v1.
+
+## Tasks that wait
+
+### <a name="trn-30"></a>TRN-30 The time to an event
+A model predicts the time left before an event, from data where some subjects left before it happened.
+- Until then, the documentation of the regression says that such a time is not a value to regress.
+- Sources: V. Priority: planned.
+
+### <a name="trn-31"></a>TRN-31 Several targets at once
+A model predicts several targets of one sample at once.
+- Sources: V. Priority: planned.
+
+### <a name="trn-32"></a>TRN-32 Objects found as boxes
+A model finds the objects of an image as boxes, each with its kind.
+- A model that outlines objects ([TRN-23](#trn-23)) already gives the box of each.
+- Sources: V. Priority: planned.
+

@@ -110,7 +110,8 @@ A run scores its predictions with the metrics of its [task](../glossary.md#task)
 - Binary classification: the areas under the ROC and the precision-recall curves, the Matthews correlation, the accuracy and the Brier score, then the sensitivity, the specificity, the precision and the F1 of the positive class.
 - Multiclass classification: the same first five over all classes, the F1 weighted by the size of the classes, then the sensitivity, the precision and the F1 of each class.
 - Each metric documents what it measures, its range, whether higher is better and how it averages the classes. It follows the usual convention: the Brier score of a binary task goes from 0 to 1 ([scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.brier_score_loss.html)).
-- The metrics of the other tasks wait on [Q-01](../open-questions.md#q-01).
+- Regression: [EVA-28](#eva-28). Segmentation: [EVA-29](#eva-29). Outlined objects: [EVA-12](#eva-12). Ordered classes: [EVA-11](#eva-11).
+- A label given to a whole group ([TRN-20](training.md#trn-20)): the metrics of its classification, read at the level of the group alone, since its elements carry no label.
 - Guarantees [INV-13](../invariants.md#inv-13).
 - Sources: TS, HM, L. Priority: v1.
 
@@ -124,6 +125,9 @@ When the classes are ordered, such as grades, a run also gives a score for which
 ### <a name="eva-12"></a>EVA-12 Found objects are scored on finding them and on drawing them
 A model that outlines objects one by one, such as cells, gets separate scores for the objects it finds and for the outlines it draws.
 - Finding: the precision, the sensitivity and the F1 of the objects, a predicted object finding an annotated one when their centres lie within a given distance, each object being paired once.
+- Without a distance, two outlines pair when they overlap by more than half, which pairs none twice as long as the outlines of one side do not overlap. Points have no such rule, so the run asks for the distance.
+- The pairing keeps as many pairs as the distance allows, then the closest ones: taking the nearest first can leave one pair where two exist.
+- The F1 of the objects found ranks the runs.
 - Drawing: the overlap of the pixels, and the mean overlap of the paired objects.
 - The scores that mix both, the panoptic quality and the aggregated Jaccard index, serve to compare with publications, and [Foucart et al., 2023](https://doi.org/10.1038/s41598-023-35605-7) advise against ranking models of cell nuclei on the first.
 - The counts of all images add up before any ratio, so an image that holds no object weighs by its false detections only.
@@ -235,4 +239,32 @@ Each run saves a table of the samples and the groups that each split held, per c
 Each evaluation saves one row per sample, and one per group at each level, with its name, its group, its label and what the model predicted.
 - The user finds the cases behind a score, and computes a new score on them without the model ([EVA-14](#eva-14)).
 - Sources: TS. Priority: v1.
+
+## Other tasks
+
+### <a name="eva-27"></a>EVA-27 A score stands beside the one of a rule without a model
+Beside each score of a classification or of a regression stands the score of a rule that reads no input: the frequency of each class, or the mean of the target, on the training side.
+- On the voice measures of 42 people ([Parkinsons Telemonitoring](https://archive.ics.uci.edu/dataset/189/parkinsons+telemonitoring)), cut by person, no model beats that mean: its R² reads -0.03, against -0.14 to -0.37 for a linear model, boosted trees and a network. Cut by row, the network reads 0.42 (one seed).
+- It is a point of comparison and no floor: a model can score below it.
+- Sources: L. Priority: v1.
+
+### <a name="eva-28"></a>EVA-28 A regression is scored in the unit of its target
+A regression gives the root of its mean squared error, its mean absolute error, its mean signed error and its R², all in the unit of the target.
+- The target is scaled on the training side for the training ([INV-18](../invariants.md#inv-18)), and the epoch kept, the rank of a run and every score are read once back in its unit: of two models, one can win in the unit and the other on the scaled target.
+- The loss and the score that ranks go together: a squared error trains for the mean, so the root of the mean squared error ranks.
+- The errors of all the folds are gathered before the root: two folds of the same size that read 0 and 4 give 2.83, not 2.
+- A target that takes one value in a split leaves R² without a value ([INV-13](../invariants.md#inv-13)), and no error in percent is given, which a target of zero leaves undefined.
+- When a group holds several values to predict, the errors are averaged inside each group, then over the groups.
+- Two figures show the predicted values against the observed ones, and the residuals against the predicted ones.
+- Task: regression.
+- Sources: L. Priority: v1.
+
+### <a name="eva-29"></a>EVA-29 A segmentation is scored class by class, case by case
+A segmentation gives the Dice of each class on each image or volume that holds it, averaged inside each group and then over the groups, which ranks the runs.
+- A case that does not hold the class has no Dice: these cases are counted apart, with how often and how much the model drew there. With one case that holds the class among a hundred, a model that draws nothing would read 0.99 if they counted.
+- The Dice of all the pixels together stands beside it, and says how the large structures weigh.
+- A distance between the contours, the 95th percentile of the Hausdorff distance, comes with the final evaluation when the spacing is known. It never ranks, and the cases where a structure is missing, which have no distance, are counted beside it.
+- A measure of overlap beside a measure of the contours is the pairing that [Metrics Reloaded](https://doi.org/10.1038/s41592-023-02151-z) recommends.
+- Task: segmentation.
+- Sources: L. Priority: v1.
 

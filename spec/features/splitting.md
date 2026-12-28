@@ -112,3 +112,10 @@ In a multi-label task, splits and folds treat each label as they treat each clas
 - Task: multi-label classification.
 - Sources: L. Priority: planned.
 
+## Time
+
+### <a name="spl-12"></a>SPL-12 Splits by date
+Samples that follow each other in time are split by date, so a model is scored on what comes after what it trained on.
+- Until then, the user gives such splits themselves ([SPL-08](#spl-08)).
+- Sources: L. Priority: planned.
+

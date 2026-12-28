@@ -118,6 +118,16 @@ The user opens the review page ([INF-11](#inf-11)) to other machines, and severa
 - Task: instance segmentation.
 - Sources: HM, V. Priority: planned.
 
+## Whole volumes
+
+### <a name="inf-13"></a>INF-13 A whole volume is predicted and written back
+A trained model reads a whole volume block by block ([DAT-53](data.md#dat-53)) and writes what it predicts as a file on the grid of the one it read ([INV-19](../invariants.md#inv-19)).
+- Every voxel gets a positive weight and counts once, and a prediction that is constant on each block stays constant over the volume, corners included. Nothing is promised on what a single pass over the whole volume would give.
+- The blocks overlap by one half by default, as views do ([INF-07](#inf-07)), which costs eight predictions per place in three dimensions, against 2.4 at one quarter.
+- The memory it takes stays bounded, whatever the size of the volume.
+- A segmentation is written as a NIfTI mask, which 3D Slicer and ITK-SNAP open.
+- Sources: L. Priority: v1.
+
 ## Provenance
 
 ### <a name="inf-02"></a>INF-02 A trained model knows the groups it saw

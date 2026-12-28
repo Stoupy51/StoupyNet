@@ -143,3 +143,22 @@ A [run](glossary.md#run) goes through all its epochs and its [folds](glossary.md
 - Kept by [TRK-06](features/tracking.md#trk-06).
 - Sources: HM. Priority: v1.
 
+## Preparation
+
+### <a name="inv-18"></a>INV-18 A preparation learns from the training side alone
+What a preparation learns from the data, such as the value that fills a gap, a scale, the list of the categories, the scale of a target or the bounds of an intensity, is learned on the training side of its fold alone.
+- With the splits held fixed, changing a row of the validation side changes nothing of what prepares the training side.
+- It holds for the models a run trains for comparison ([TRN-27](features/training.md#trn-27)) and for what a run stores ([DAT-11](features/data.md#dat-11)). The final model learns it again on the whole training split, and carries it ([INF-03](features/inference.md#inf-03)).
+- Broken, the validation side already shaped what prepares the training, and the score rises without any error ([scikit-learn](https://scikit-learn.org/stable/common_pitfalls.html), [Kapoor and Narayanan, 2023](https://arxiv.org/abs/2207.07048)).
+- Kept by [DAT-52](features/data.md#dat-52), [EVA-28](features/evaluation.md#eva-28), [TRN-27](features/training.md#trn-27) and [TRN-28](features/training.md#trn-28).
+- Sources: L. Priority: v1.
+
+## Geometry
+
+### <a name="inv-19"></a>INV-19 A point keeps its physical coordinates
+The same point of an image, of its mask and of its prediction keeps its physical coordinates, from the file read to the file written.
+- A volume is read in one orientation, whatever the order in which its file counts the axes, which NIfTI and DICOM do not count the same way.
+- Broken, a mask flipped left to right keeps a good score on a symmetric organ, and names the wrong side.
+- Kept by [DAT-49](features/data.md#dat-49) and [INF-13](features/inference.md#inf-13).
+- Sources: L. Priority: v1.
+

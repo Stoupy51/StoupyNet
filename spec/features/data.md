@@ -46,6 +46,19 @@ A table, such as a CSV file, is read as a dataset whose rows are samples, once t
 - A column that could hold classes, grades or a value to predict stops the run until the user names the [task](../glossary.md#task) ([DAT-02](#dat-02)).
 - Sources: V. Priority: v1.
 
+### <a name="dat-51"></a>DAT-51 Each column of a table plays a part
+The user names the column to predict and those that hold a group or an identifier, and none of them reaches the [model](../glossary.md#model).
+- Another target left among the inputs gives the answer away, which no rule can see: on the voice measures of 42 people ([Parkinsons Telemonitoring](https://archive.ics.uci.edu/dataset/189/parkinsons+telemonitoring)), cut by person, the R² of a linear model goes from -0.14 to 0.84 when the total score stays beside the motor score to predict (one seed).
+- The summary of the run lists the columns the model reads with the kind it took each for, and the end of the run gives what each one weighs in the score, where a column that carries the target shows.
+- The kind of a column comes from the file when it states one. A kind the run had to settle itself, such as whole numbers that take few values, is shown in the summary and never stops the run.
+- Sources: V, L. Priority: v1.
+
+### <a name="dat-52"></a>DAT-52 Gaps and categories never seen
+A missing value, and a category that the training side never held, are read without an error: each stays apart from an observed value, and the run counts them.
+- What fills a gap is learned on the training side alone ([INV-18](../invariants.md#inv-18)), beside a mark that says the value was missing, since the absence itself can tell something ([Le Morvan et al., 2021](https://arxiv.org/abs/2106.00311)).
+- A category never seen adds nothing to what the model reads, instead of a weight that no sample trained.
+- Sources: L. Priority: v1.
+
 ### <a name="dat-45"></a>DAT-45 Text, sound and signals
 Texts, recordings and signals are read as datasets.
 - Sources: V. Priority: planned.
@@ -60,6 +73,7 @@ A whole slide, such as an SVS or an NDPI file, is read without being cut beforeh
 ### <a name="dat-47"></a>DAT-47 Arrays in a file
 A file that holds arrays, such as HDF5 or NPZ, is read as a dataset once the user names the array of the samples and the array of the [labels](../glossary.md#label).
 - An example dataset distributed this way, such as MedMNIST, is read like any other ([DAT-34](#dat-34)).
+- NPZ needs no library of its own. HDF5 is read through one that has no build for Python 3.15 ([h5py](https://pypi.org/project/h5py/#files)), so it waits on that build ([XC-14](../cross-cutting.md#xc-14)).
 - Sources: V. Priority: v1.
 
 ### <a name="dat-48"></a>DAT-48 DICOM images
@@ -70,8 +84,19 @@ A DICOM file is read as an image, and what it names, such as its patient and its
 
 ### <a name="dat-49"></a>DAT-49 Volumes
 A volume, such as a NIfTI file or a DICOM series, is read as a sample of three dimensions.
-- A model classifies a volume or segments it, and the items of these two tasks on volumes wait on [Q-01](../open-questions.md#q-01).
+- A model classifies a volume ([TRN-29](training.md#trn-29)) or segments it ([TRN-28](training.md#trn-28)).
+- It is read in one orientation and keeps its spacing, each axis named ([INV-19](../invariants.md#inv-19), [XC-17](../cross-cutting.md#xc-17)). One that states no spacing stops whatever is measured in millimetres.
+- The slices of a DICOM series are ordered by their position, never by the names of their files, and a folder that holds several series stops with their list.
+- It can hold several channels that share one grid. Aligning two files is not done for the user.
 - Sources: V. Priority: v1.
+
+### <a name="dat-53"></a>DAT-53 A volume is read in blocks
+A volume too large for the graphics card is read in blocks, which are [views](../glossary.md#view) in three dimensions ([DAT-13](#dat-13), [DAT-14](#dat-14)), at a spacing in millimetres that the user gives.
+- One command shows the spacings of the volumes, so the user picks one knowingly.
+- The spacing is a setting and not a value learned on each fold, so one store serves every fold ([DAT-11](#dat-11)): 500 scans of 157 MB each take 79 GB once, and 471 GB with one store per fold and one for the final model.
+- A dataset that does not fit in memory is written once, uncompressed and at that spacing, and its blocks are read from there.
+- A single volume larger than the memory of the machine stops with an error that says so ([DAT-50](#dat-50)).
+- Sources: L. Priority: v1.
 
 ### <a name="dat-50"></a>DAT-50 Zarr stores
 A Zarr store that holds a large image is read like a whole slide ([DAT-46](#dat-46)).
@@ -81,10 +106,12 @@ A Zarr store that holds a large image is read like a whole slide ([DAT-46](#dat-
 
 ### <a name="dat-34"></a>DAT-34 Example datasets load by name
 A few small public datasets load by their name and download themselves on first use, so a first [run](../glossary.md#run) needs none of the user's data.
-- Some are medical, such as the breast ultrasounds of [MedMNIST](https://github.com/MedMNIST/MedMNIST) (CC BY 4.0, 0.6 MB, with official splits), and some are there for fun, such as [dogs, fried chicken and muffins](https://huggingface.co/datasets/lewtun/dog_food) that look alike (285 MB). The others follow the modalities and the tasks that [Q-01](../open-questions.md#q-01) puts first.
+- Some are medical, such as the voice measures of 42 people with Parkinson's disease ([UCI](https://archive.ics.uci.edu/dataset/189/parkinsons+telemonitoring), CC BY 4.0, 5,875 rows) or nuclei under a microscope ([BBBC039](https://bbbc.broadinstitute.org/BBBC039), CC0, 81 MB), and some are there for fun, such as [dogs, fried chicken and muffins](https://huggingface.co/datasets/lewtun/dog_food) that look alike (285 MB) or the [penguins of Palmer station](https://allisonhorst.github.io/palmerpenguins/) (CC0, 344 rows).
+- There is one per task and per modality at most, and one download serves several tasks when it can: the nuclei give objects to outline, a segmentation, a count to regress and a label for a whole image.
+- One whose files hold no key of what is independent, such as the sets of MedMNIST, is read with the splits of its authors, and gives neither folds nor an interval per group.
 - StoupyNet hosts none of them: each one comes from its own source, and names it with its licence and the publication to cite. One that states no licence says so before it downloads, so that the user decides.
 - It comes with the splits its authors published, when they did ([SPL-08](splitting.md#spl-08)).
-- It states what is independent in it, the groups its source gives or each sample when the source gives none, so a first run has nothing to say about it ([SPL-10](splitting.md#spl-10)).
+- It states what is independent in it when its files hold the key, so a first run has nothing to say about it ([SPL-10](splitting.md#spl-10)).
 - An interrupted download starts again, and a file that differs from the published one is refused.
 - It is read like any other dataset ([DAT-01](#dat-01)), so the first example also shows how to read one's own data.
 - The heavy tests train on one of each kind ([XC-03](../cross-cutting.md#xc-03)).

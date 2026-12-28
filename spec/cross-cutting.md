@@ -121,6 +121,13 @@ The keys and passwords the user gives, such as those of an image server ([IFC-03
 - Checked by a run that is given a false key, and by searching for that key in everything it wrote.
 - Sources: TS, HM. Priority: v1.
 
+### <a name="xc-21"></a>XC-21 What names a person stays on the machine
+What names a person, such as the patient of a DICOM file, an identifier column of a table or a file name, reaches no message, no record of a run and no export, unless the user names it as one to share.
+- A group identifier travels with each sample to its prediction ([DAT-03](features/data.md#dat-03)), which a run saves ([EVA-22](features/evaluation.md#eva-22)) and can send to a server a whole team reads ([IFC-05](interfaces.md#ifc-05)): what a run shares holds a key of its own in its place.
+- Of a DICOM file, only the fields the user names are read, since removing some attributes does not make a file anonymous ([DICOM PS3.15, annex E](https://dicom.nema.org/medical/dicom/current/output/chtml/part15/chapter_E.html)).
+- Checked by a run on data that holds a false name, and by searching for that name in the figures, the paths and the files it shares.
+- Sources: L. Priority: v1.
+
 ## Tests
 
 ### <a name="xc-02"></a>XC-02 The light tests stay light
