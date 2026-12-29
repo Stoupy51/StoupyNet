@@ -131,6 +131,7 @@ One command opens a review page in a browser, which shows the objects found one 
 - The verdicts are written as annotations that StoupyNet and QuPath read ([IFC-02](../interfaces.md#ifc-02)), so the next training learns from them as they are.
 - The page answers on the user's own machine alone, to one expert at a time, and takes no connection from another machine.
 - Checked by timing the change of object on an image that holds thousands of them.
+- Guarantees [INV-10](../invariants.md#inv-10).
 - Task: instance segmentation.
 - Sources: HM, V. Priority: v1.
 
@@ -150,6 +151,7 @@ A trained model reads a whole volume block by block ([DAT-53](data.md#dat-53)) a
 - The blocks overlap by one half by default, as views do ([INF-07](#inf-07)), which costs eight predictions per place in three dimensions, against 2.4 at one quarter.
 - The memory it takes stays bounded, whatever the size of the volume.
 - A segmentation is written as a NIfTI mask, which 3D Slicer and ITK-SNAP open.
+- Guarantees [INV-19](../invariants.md#inv-19).
 - Sources: L. Priority: v1.
 
 ## Provenance
@@ -158,6 +160,7 @@ A trained model reads a whole volume block by block ([DAT-53](data.md#dat-53)) a
 A trained model keeps the list of the [groups](../glossary.md#group) it trained and validated on, so that whoever uses it knows which predictions fall on data it saw.
 - A prediction on a group the model saw says so.
 - A combination of models checks that list before being scored ([INV-07](../invariants.md#inv-07)).
+- Guarantees [INV-07](../invariants.md#inv-07).
 - Sources: HM, V. Priority: v1.
 
 ### <a name="inf-17"></a>INF-17 New data unlike the training data is named

@@ -97,7 +97,7 @@ From a table whose rows are samples, the user names the column to predict and ge
 - Budget: 1 line of user code, which says what is independent among the rows.
 - A column that could hold classes, grades or a value to predict stops the run until the line names the task ([DAT-44](features/data.md#dat-44)).
 - The documentation says where a network stands on a table: boosted trees stay strong there with little tuning, and networks reach them with tuning and ensembles ([TabArena](https://arxiv.org/abs/2506.16791)), so nobody reads this case as advice to train a plain network there.
-- Relies on: [DAT-01](features/data.md#dat-01), [DAT-44](features/data.md#dat-44), [SPL-10](features/splitting.md#spl-10), [EVA-10](features/evaluation.md#eva-10).
+- Relies on: [DAT-01](features/data.md#dat-01), [DAT-44](features/data.md#dat-44), [DAT-51](features/data.md#dat-51), [DAT-52](features/data.md#dat-52), [SPL-10](features/splitting.md#spl-10), [TRN-26](features/training.md#trn-26), [TRN-27](features/training.md#trn-27), [EVA-10](features/evaluation.md#eva-10).
 - Sources: V. Priority: v1.
 
 ### <a name="uc-25"></a>UC-25 A value predicted from an image
@@ -130,6 +130,7 @@ The user gives a run a loss, a metric or a change of [augmentation](glossary.md#
 The user takes what StoupyNet built for a run and trains it with Lightning themselves, as [VISION.md](../VISION.md#a-few-lines-for-the-common-case-full-control-for-the-rest) promises.
 - Budget: 2 lines of user code.
 - From there on, what a run guarantees is the user's to keep: the folds that agree on one number of epochs ([TRN-07](features/training.md#trn-07)), the test split that no choice reads ([INV-04](invariants.md#inv-04)) and the run that goes on where it stopped ([TRN-15](features/training.md#trn-15)).
+- Relies on: [TRN-37](features/training.md#trn-37).
 - Sources: V. Priority: v1.
 
 ### <a name="uc-22"></a>UC-22 A training step of the user's
@@ -182,6 +183,12 @@ From the name of a run and labelled groups it never saw, such as those of anothe
 - Relies on: [INF-03](features/inference.md#inf-03), [INF-01](features/inference.md#inf-01), [INF-02](features/inference.md#inf-02), [TRK-03](features/tracking.md#trk-03).
 - Sources: HM, V. Priority: v1.
 
+### <a name="uc-28"></a>UC-28 A trained run on another machine
+From the name of a run, the user gets one file, carries it to another machine and predicts there as on the first, with nothing in it that names a person.
+- Budget: one command on each machine.
+- Relies on: [INF-14](features/inference.md#inf-14), [INF-03](features/inference.md#inf-03), [XC-21](cross-cutting.md#xc-21).
+- Sources: V. Priority: v1.
+
 ## Runs that last
 
 ### <a name="uc-20"></a>UC-20 A run that stopped goes on
@@ -201,6 +208,7 @@ From the name of a past run, the user launches the same run again, with its sett
 ### <a name="uc-27"></a>UC-27 Several cases in one program
 In one program, the user reads groups whose labels sit in a table ([UC-05](#uc-05)), trains a network of their own ([UC-12](#uc-12)) and searches some of its settings ([UC-15](#uc-15)).
 - Budget: 7 lines of user code, the network left out: the sum of the three cases, never more.
+- Relies on: the items of these three cases, among which [DAT-40](features/data.md#dat-40), [TRN-19](features/training.md#trn-19) and [SRH-03](features/search.md#srh-03).
 - Layers that compose are what lets a user go from the short program to their own ([Howard and Gugger, 2020](https://arxiv.org/abs/2002.04688)).
 - Sources: V, L. Priority: v1.
 

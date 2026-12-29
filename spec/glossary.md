@@ -56,6 +56,12 @@ The word "instance" stays in the name of two tasks, multiple instance learning a
 ### Experiment
 A set of [runs](#run) compared together.
 
+### Final evaluation
+The scoring a [run](#run) does once its training has ended, on every [split](#split) it has and on the out-of-fold predictions of a cross-validation, apart from the scores it reads at each epoch.
+
+### Final model
+The [model](#model) a cross-validated [run](#run) trains on its whole training [split](#split) once its [folds](#fold) are done, and the one it keeps.
+
 ### Fold
 One of the K training and validation divisions of the training [split](#split) in a cross-validation.
 
@@ -87,6 +93,9 @@ One thing outlined on an image, such as one nucleus, by a [model](#model) or in 
 
 ### Out-of-fold score
 The score a [sample](#sample) receives from the [fold](#fold) model that did not train on it.
+
+### Recipe
+What a [model](#model) trains with: its loss, its optimiser, its learning rate with its warm-up and its descent, its weight decay and the size of its batches.
 
 ### Run
 One execution with a given configuration, and everything it records: [metrics](#metric), plots, checkpoints.

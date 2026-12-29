@@ -65,7 +65,7 @@ A group's [label](../glossary.md#label) derives from the labels of its samples: 
 - Both readings stay side by side under distinct names, at the plain decision and at the learned threshold, and metrics that sweep every threshold, such as the area under the ROC curve, are computed once.
 - When no threshold does better than chance on the validation split, the run says so and gives the plain decision only, instead of a threshold that calls every sample negative.
 - The learned thresholds travel with the trained [model](../glossary.md#model) ([INF-01](inference.md#inf-01)).
-- Guarantees [INV-15](../invariants.md#inv-15).
+- Guarantees [INV-04](../invariants.md#inv-04) and [INV-15](../invariants.md#inv-15).
 - Task: binary classification.
 - Sources: TS, L ([Leeflang et al., 2008](https://doi.org/10.1373/clinchem.2007.096032)). Priority: v1. Key behaviour.
 
@@ -265,6 +265,7 @@ A regression gives the root of its mean squared error, its mean absolute error, 
 - A target that takes one value in a split leaves R² without a value ([INV-13](../invariants.md#inv-13)), and no error in percent is given, which a target of zero leaves undefined.
 - When a group holds several values to predict, the errors are averaged inside each group, then over the groups.
 - Two figures show the predicted values against the observed ones, and the residuals against the predicted ones.
+- Guarantees [INV-18](../invariants.md#inv-18).
 - Task: regression.
 - Sources: L. Priority: v1.
 

@@ -77,6 +77,7 @@ Before any full training, the user compares preparations, augmentations, scales 
 A setting that only turns the outputs of a trained [model](../glossary.md#model) into its answer, such as the smallest [object](../glossary.md#object) kept or the confidence it needs, is compared over many values on outputs computed once.
 - The outputs are those of the folds, each group read by the model that did not see it ([INF-04](inference.md#inf-04)), so no value costs a training.
 - The score of the value kept is marked as optimistic, since the groups that chose it also score it ([INV-15](../invariants.md#inv-15)).
+- Guarantees [INV-15](../invariants.md#inv-15).
 - Sources: HM. Priority: v1.
 
 ### <a name="srh-09"></a>SRH-09 A learning rate and a batch size found before training

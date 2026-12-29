@@ -11,7 +11,7 @@ IDs: `DAT`.
 ### <a name="dat-01"></a>DAT-01 Any format, any structure
 StoupyNet recognises the file format and the structure of a dataset it is pointed at, and loads it with no further code.
 - Structure matters as much as format: a folder of images can hold one subfolder per class, pairs of images and masks, or the [tiles](../glossary.md#tile) of one slide.
-- The aim is every common way of storing data, images or not, and each one is an item with its own priority: images in folders ([DAT-43](#dat-43)), tiles named by their position ([IFC-01](../interfaces.md#ifc-01)), tables ([DAT-44](#dat-44)), whole slides ([DAT-46](#dat-46)), arrays in a file ([DAT-47](#dat-47)), DICOM images ([DAT-48](#dat-48)) and volumes ([DAT-49](#dat-49)), then text, sound and signals ([DAT-45](#dat-45)) and Zarr stores ([DAT-50](#dat-50)). The survey of other frameworks completes the list.
+- The aim is every common way of storing data, images or not, and each one is an item with its own priority: images in folders ([DAT-43](#dat-43)), tiles named by their position ([IFC-01](../interfaces.md#ifc-01)), tables ([DAT-44](#dat-44)), whole slides ([DAT-46](#dat-46)), arrays in a file ([DAT-47](#dat-47)), DICOM images ([DAT-48](#dat-48)) and volumes ([DAT-49](#dat-49)), then text, sound and signals ([DAT-45](#dat-45)) and Zarr stores ([DAT-50](#dat-50)).
 - A format that needs a library of its own gives the command that installs it ([XC-14](../cross-cutting.md#xc-14)).
 - Folders that follow a naming of their own, such as `slide_*` for groups, are read once the user states that naming, with no renaming.
 - Sources: TS, V. Priority: v1.
@@ -57,6 +57,7 @@ The user names the column to predict and those that hold a group or an identifie
 A missing value, and a category that the training side never held, are read without an error: each stays apart from an observed value, and the run counts them.
 - What fills a gap is learned on the training side alone ([INV-18](../invariants.md#inv-18)), beside a mark that says the value was missing, since the absence itself can tell something ([Le Morvan et al., 2021](https://arxiv.org/abs/2106.00311)).
 - A category never seen adds nothing to what the model reads, instead of a weight that no sample trained.
+- Guarantees [INV-18](../invariants.md#inv-18).
 - Sources: L. Priority: v1.
 
 ### <a name="dat-45"></a>DAT-45 Text, sound and signals
@@ -88,6 +89,7 @@ A volume, such as a NIfTI file or a DICOM series, is read as a sample of three d
 - It is read in one orientation and keeps its spacing, each axis named ([INV-19](../invariants.md#inv-19), [XC-17](../cross-cutting.md#xc-17)). One that states no spacing stops whatever is measured in millimetres.
 - The slices of a DICOM series are ordered by their position, never by the names of their files, and a folder that holds several series stops with their list.
 - It can hold several channels that share one grid. Aligning two files is not done for the user.
+- Guarantees [INV-19](../invariants.md#inv-19).
 - Sources: V. Priority: v1.
 
 ### <a name="dat-53"></a>DAT-53 A volume is read in blocks
@@ -214,6 +216,7 @@ The area of a slide that holds tissue is measured in mm², so that a count of [o
 - When zones of several classes touch that part, the class that covers most of it wins, or the highest one when the classes are ordered, such as grades.
 - The user can give every view of a group the same label whatever its annotations, such as negative for the slides of a class that holds no lesion by definition.
 - An image without annotation stops with an error naming it, until the user says whether such images are left out or hold nothing ([INV-10](../invariants.md#inv-10)).
+- Guarantees [INV-10](../invariants.md#inv-10).
 - Task: classification.
 - Sources: TS, HM, L. Priority: v1. Key behaviour.
 
@@ -222,6 +225,7 @@ When some regions of an image only were annotated exhaustively, the user marks t
 - Outside these regions, an object without annotation is unknown, and reading it as background teaches the model that real objects are background ([INV-10](../invariants.md#inv-10)).
 - An annotated image that marks no region counts as annotated throughout, unless its annotations come from a review of predictions ([INF-11](inference.md#inf-11)), which says nothing of the rest of the image.
 - The regions of one image are groups nested in it ([EVA-02](evaluation.md#eva-02)), and folds keep the image or its patient whole ([SPL-02](splitting.md#spl-02)).
+- Guarantees [INV-10](../invariants.md#inv-10).
 - Task: segmentation.
 - Sources: TS, HM. Priority: v1.
 
@@ -270,13 +274,13 @@ What a marker shows in one image, such as a stain that reveals one kind of cell,
 The training side can be balanced by drawing a share of each class, or of each finer subclass, equal by default or weighted by the user, a class too small for its share leaving the rest to the others.
 - A class that falls under a minimum share of its target stops the run with an error giving the share of every class, instead of training on a skewed set.
 - Inside a cross-validation, each fold balances its own training side.
-- Applies to the training side only ([INV-06](../invariants.md#inv-06)).
+- Guarantees [INV-06](../invariants.md#inv-06): it applies to the training side only.
 - Sources: TS, HM. Priority: v1.
 
 ### <a name="dat-09"></a>DAT-09 Each epoch can draw a fresh share of the training side
 Each epoch can keep some training samples every time and draw the others afresh from their pools, such as new negatives for a segmentation, the draws repeating from one run to the next with the same seed.
 - Inside a cross-validation, each fold draws from its own training side.
-- Applies to the training side only ([INV-06](../invariants.md#inv-06)).
+- Guarantees [INV-06](../invariants.md#inv-06): it applies to the training side only.
 - Sources: TS, HM. Priority: v1.
 
 ### <a name="dat-23"></a>DAT-23 Which samples a balanced class keeps
@@ -292,7 +296,7 @@ The user can give a kind of [group](../glossary.md#group), such as the slides of
 - Undersampling ([DAT-07](#dat-07)) would reach the same balance by dropping most of the common ones, while repeating the rare ones keeps every sample.
 - Each time it is drawn, a repeated sample gets another variation ([DAT-28](#dat-28)), and the last incomplete round draws samples afresh at each epoch ([DAT-09](#dat-09)).
 - The negatives that go with the repeated samples follow the same share, so a kind keeps its own balance of classes.
-- Applies to the training side only ([INV-06](../invariants.md#inv-06)).
+- Guarantees [INV-06](../invariants.md#inv-06): it applies to the training side only.
 - Sources: HM. Priority: v1.
 
 ## Transforms
@@ -323,6 +327,7 @@ The user turns on an [augmentation](../glossary.md#augmentation) by naming its c
 - Images stored in advance ([DAT-11](#dat-11)) are stored without augmentation, so changing it prepares nothing again.
 - A model that reads features extracted once cannot vary the images behind them, and says so ([TRN-20](training.md#trn-20)).
 - Nothing is on by default, since a change can contradict the label. The summary of the run then names the published settings to consider, each with the images it suits ([DAT-30](#dat-30)).
+- Guarantees [INV-11](../invariants.md#inv-11).
 - Sources: TS, HM, L. Priority: v1.
 
 ### <a name="dat-29"></a>DAT-29 The target moves with its image
@@ -375,6 +380,7 @@ The features stored for a frozen backbone ([DAT-11](#dat-11)) are the ones it gi
 - Where half precision is faster it is used, and the precision counts among the settings of the store ([INV-09](../invariants.md#inv-09)).
 - They hold no label, so one extraction serves every task and every labelling of the same images.
 - How many images the backbone reads at once is a setting of its own, since the batch size of the training counts groups.
+- Guarantees [INV-12](../invariants.md#inv-12).
 - Sources: TS, HM. Priority: v1.
 
 ### <a name="dat-12"></a>DAT-12 A dataset declared frozen is checked by its folders alone
@@ -400,7 +406,8 @@ A run loads its samples fast enough that the graphics card does not wait for the
 - Sources: TS, HM. Priority: v1.
 
 ### <a name="dat-56"></a>DAT-56 Images are decoded on the graphics card
-Images in a format the graphics card decodes, such as JPEG, are decoded there whenever a run starts no loading process ([DAT-55](#dat-55)), and in any run that asks for it.
+Images in a format the graphics card decodes, such as JPEG, are decoded there whenever a run that trains on the card starts no loading process ([DAT-55](#dat-55)), and in any run that asks for it.
+- A run on a processor alone, such as a rehearsal ([TRN-06](training.md#trn-06)), decodes them in its own process.
 - On an RTX 3060, it gives 1,076 images a second from its first batch on, against 351 for one core of a Ryzen 5 3600, and against the 12 seconds two loading processes take to start.
 - It takes little from the model: a ConvNeXt-Tiny fed this way trains on 240 to 252 images a second, 91 to 98% of what it reaches from the memory of the card, where one core without any loading process gives 63 to 74%.
 - Two loading processes still feed a long training faster, which is why they stay the default there.

@@ -63,7 +63,7 @@ A key behaviour, anything that significantly changes what a run does ([XC-01](cr
 
 The items of priority `v1` come out in three releases, each one known by the [use cases](use-cases.md) it passes.
 
-1. Images in folders and tables, classification and regression, with the whole protocol (groups, folds, intervals, the models to compare with) and the local record: UC-01 to UC-05, UC-07, UC-11 to UC-14, UC-16, UC-17, UC-20 to UC-25.
+1. Images in folders and tables, classification and regression, with the whole protocol (groups, folds, intervals, the models to compare with) and the local record: UC-01 to UC-05, UC-07, UC-11 to UC-14, UC-16, UC-17, UC-20 to UC-25, UC-28.
 2. Slides, annotations, a label for a whole group, segmentation, maps and the search over settings: UC-06, UC-08, UC-09, UC-15, UC-18, UC-27.
 3. Outlined objects, the review by an expert, volumes, DICOM and whole slides: UC-10, UC-19, UC-26.
 

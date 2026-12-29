@@ -24,6 +24,7 @@ The backbone of a model the user trained starts another one, named by its run or
 - The published weights it replaces are not downloaded.
 - A checkpoint that records no architecture, or holds no backbone, stops with an error saying which.
 - The groups it saw count as seen by the new model ([INV-07](../invariants.md#inv-07)).
+- Guarantees [INV-07](../invariants.md#inv-07).
 - Sources: TS. Priority: v1.
 
 ### <a name="trn-03"></a>TRN-03 A backbone states what it reads
@@ -33,6 +34,7 @@ A backbone states the size, the channels and the normalisation of the images it 
 - Images that hold another number of channels, such as one stain alone or several markers, can still start from its weights, and the run says how its first layer was adapted.
 - A backbone trained on slides also states their resolution, and a run whose [views](../glossary.md#view) have another one says so ([DAT-13](data.md#dat-13)).
 - A model the user built states none of this, so the run stops until the user does, instead of taking the normalisation of ImageNet for granted.
+- Guarantees [INV-12](../invariants.md#inv-12).
 - Sources: TS, HM, V. Priority: v1.
 
 ### <a name="trn-04"></a>TRN-04 Pretrained weights state their licence
@@ -63,6 +65,12 @@ A network the user wrote in PyTorch trains with all that a built-in one gets: th
 - The user replaces its loss, its training step or its whole loop, one without the others.
 - An output that does not match the [task](../glossary.md#task) stops with an error that gives the shape expected and the one found, before any training.
 - Sources: TS, HM, V. Priority: v1.
+
+### <a name="trn-37"></a>TRN-37 What a run builds is handed over to the libraries underneath
+The user takes what StoupyNet builds for a run, such as its model, its data and its recipe, as the objects PyTorch and Lightning know, and trains with them directly.
+- Nothing has to be converted or wrapped on the way.
+- From there on, what a run guarantees is the user's to keep, which [UC-14](../use-cases.md#uc-14) lists.
+- Sources: V. Priority: v1.
 
 ### <a name="trn-23"></a>TRN-23 A model outlines each object of a kind
 From the outlines of the [objects](../glossary.md#object) of one kind ([DAT-21](data.md#dat-21)), such as every mitosis on a slide, a model learns to outline each of them, starting from a published network ([TRN-01](#trn-01)).
@@ -215,6 +223,7 @@ StoupyNet sends a run to the scheduler of a computing cluster and follows it the
 - A step that runs out of memory interrupts the run the same way, so a new attempt keeps the epochs already trained and the learning rate where it was.
 - A finished run is never continued: launching it again starts another one.
 - A run still going is never continued by a second one, which says so and starts apart.
+- Guarantees [INV-09](../invariants.md#inv-09).
 - Sources: TS, HM. Priority: v1. Key behaviour.
 
 ### <a name="trn-16"></a>TRN-16 A training that diverges stops at once
@@ -251,6 +260,7 @@ The user gives a run the time it may take, and the run trains as well as it can 
 ### <a name="trn-06"></a>TRN-06 A whole run is rehearsed in seconds
 Before a long run, the user rehearses all of it in seconds, from reading the data to the last report, on a few samples and with a model small enough for a CPU.
 - It goes through the same steps and settings as the run itself, so a wrong label or a report that fails shows before hours of training.
+- It keeps enough groups of each class for the folds of the run, so the protocol it rehearses is the one the run follows ([SPL-13](splitting.md#spl-13)).
 - It downloads nothing.
 - Its scores mean nothing, so it is marked as a rehearsal, and no comparison or search reads it.
 - [Lightning](https://lightning.ai/docs/pytorch/stable/debug/debugging_basic.html) runs a few batches of each stage the same way, but records and saves nothing, so what fails there goes unseen.
@@ -272,6 +282,7 @@ Beside each score on a table stand the scores of a linear model and of boosted t
 - Both come from scikit-learn, installed with the tables on request, and take about a second for the first and two for the second where the network takes minutes.
 - Their own stopping rule, which draws rows without the groups, is turned off ([INV-18](../invariants.md#inv-18)).
 - The run keeps their scores and their predictions, never the models: a model that is not a network is scored through its predictions ([EVA-14](evaluation.md#eva-14)).
+- Guarantees [INV-18](../invariants.md#inv-18).
 - Modality: table.
 - Sources: L. Priority: v1.
 
@@ -283,6 +294,7 @@ A run that segments volumes and names no network trains a residual U-Net from ra
 - What it sets from the data is learned on the training side alone ([INV-18](../invariants.md#inv-18)), and nothing follows from the machine, so one call trains the same network on two computers.
 - No augmentation is on by default ([DAT-28](data.md#dat-28)): the summary names the setting drawn from nnU-Net, which one word turns on, without its mirror, since a flip can swap left and right under a label that tells them apart.
 - Its use case states how long it trains, and no score of nnU-Net is promised: the reference trains 1,000 epochs of 250 steps for each fold. The predictions of nnU-Net are scored with the protocol of StoupyNet ([EVA-14](evaluation.md#eva-14)).
+- Guarantees [INV-18](../invariants.md#inv-18).
 - Task: segmentation.
 - Sources: L. Priority: v1.
 

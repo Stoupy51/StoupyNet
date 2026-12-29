@@ -91,6 +91,7 @@ Beside each test score, the run says how many runs were already scored on the sa
 > [!IMPORTANT]
 > The runs of an experiment are ranked by one [metric](../glossary.md#metric) named before the training, read on the validation split or out of fold, and never on the test split.
 - An unknown name stops the run before any training, and each metric states whether higher is better, so nobody gives the direction.
+- A run that names none takes the one of its task. For a classification it is the area under the ROC curve, averaged over the classes beyond two, since it depends on no threshold that some groups learned ([INV-15](../invariants.md#inv-15)). The other tasks state theirs: a regression ([EVA-28](evaluation.md#eva-28)), a segmentation ([EVA-29](evaluation.md#eva-29)) and outlined objects ([EVA-12](evaluation.md#eva-12)).
 - After a cross-validation, it is the score of all the out-of-fold predictions together, the only one that exists when each fold holds a single group. The user can take the mean of the folds, their median, or their mean less their spread instead.
 - The spread of the folds stands beside the score, and the record says which of these readings it is.
 - Runs ranked by different metrics, or by different readings of one, are never ranked together.

@@ -13,6 +13,7 @@ IDs: `XC`.
 Anything that significantly changes what a [run](glossary.md#run) does is documented with a strong visual marker, and listed in a category of its own, apart from ordinary settings.
 - A default that decides when training stops is a [key behaviour](glossary.md#key-behaviour); the value of a learning rate is an ordinary setting.
 - The documentation shows each key behaviour in a highlighted callout wherever it appears, and gathers them all on one page.
+- Checked by requiring a callout and an entry on that page for every item of the spec marked as a key behaviour.
 - Sources: V. Priority: v1.
 
 ### <a name="xc-10"></a>XC-10 The documentation is checked like the code
@@ -67,6 +68,7 @@ The settings that a project always changes, such as its folders, its [experiment
 - A value given for one run wins over the one of the project, which wins over the one of StoupyNet.
 - The folders of the data, of the results and of the stored files all follow from a single one, and each can be set on its own, such as stored files on a faster disk.
 - They hold whatever the order of the imports.
+- Checked by stating one default for a project, which a program, a command and a search must all read.
 - Sources: TS, HM. Priority: v1.
 
 ### <a name="xc-20"></a>XC-20 A setting is declared once, with its type
@@ -85,6 +87,7 @@ An editor and a type checker know the type of everything the user calls, with no
 ### <a name="xc-17"></a>XC-17 A size reads the same way everywhere
 A size, a position or a factor that takes one number per axis names its axes, or follows one order that holds in every setting, file and message.
 - Image tools give the width first and PyTorch the height first, so a pair given the wrong way round is still valid: it distorts the images, or reads them at another place, without any error.
+- Checked by giving every such setting a size that is not square, which must read the same way round in the files and the messages of the run.
 - Sources: TS. Priority: v1.
 
 ### <a name="xc-18"></a>XC-18 The shortest program runs as a plain script
@@ -121,6 +124,7 @@ One command installs StoupyNet on Linux, Windows and macOS, and nothing has to b
 ### <a name="xc-30"></a>XC-30 StoupyNet follows the latest versions of its libraries
 Each version of StoupyNet is tested with the latest stable versions of PyTorch, Lightning and timm at its release, takes them as the lowest it installs with, and promises nothing on earlier ones.
 - It sets no ceiling on them, so a newer one installs, and what it breaks is fixed by a new version of StoupyNet.
+- Checked by the light tests ([XC-02](#xc-02)), which install the latest versions of the three.
 - Sources: V. Priority: v1.
 
 ### <a name="xc-23"></a>XC-23 A run needs no network once its files are there
