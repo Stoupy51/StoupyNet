@@ -180,6 +180,7 @@ The loss and the metrics of the training and validation splits are recorded at e
 A run takes the graphics card when the machine has one and the processor otherwise, with the numerical precision that suits it, without the user naming either.
 - A device the user names and the machine lacks stops with an error listing those it has.
 - A run that asks for several graphics cards stops with an error ([TRN-25](#trn-25)).
+- A run that lacks memory on the card says how much of it other programs hold, since the card of a shared machine is seldom empty.
 - A machine whose graphics card the installed PyTorch cannot use, as after a plain installation on Windows, says so with the command that fixes it, instead of training slowly without a word.
 - Reduced precision comes by default on a card that supports it, since it cuts the memory a network takes by nearly half ([Micikevicius et al., 2018](https://arxiv.org/abs/1710.03740)), and the user can refuse it.
 - The network can be compiled first, which pays off on a long training, and never changes what is learned beyond rounding.
@@ -190,6 +191,11 @@ A run takes the graphics card when the machine has one and the processor otherwi
 A run trains and evaluates on several graphics cards, and every sample still counts once in each score.
 - Spread without care, an evaluation reads some samples twice to fill its last batches ([Lightning](https://lightning.ai/docs/pytorch/stable/common/evaluation_intermediate.html)), which moves the scores and their intervals without any error.
 - Sources: L. Priority: planned.
+
+### <a name="trn-36"></a>TRN-36 A run uses a graphics card of Apple or AMD
+A run takes the graphics card of an Apple computer, or one of AMD, as it takes one of NVIDIA ([TRN-14](#trn-14)).
+- Until then, a machine without a card of NVIDIA trains on its processor, and the run says so.
+- Sources: V. Priority: planned.
 
 ### <a name="trn-35"></a>TRN-35 A run is sent to a computing cluster
 StoupyNet sends a run to the scheduler of a computing cluster and follows it there.

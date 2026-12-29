@@ -29,6 +29,13 @@ One page of the documentation gathers every choice StoupyNet makes to keep a res
 - Checked by requiring an entry for every [invariant](invariants.md) and for every key behaviour that protects a score.
 - Sources: V. Priority: v1.
 
+### <a name="xc-27"></a>XC-27 Every concept has its page, with a diagram
+Every term of the [glossary](glossary.md) has one page of the documentation, which opens on a diagram and links to the pages of what it relies on.
+- A question has one place to look: no two pages explain the same concept.
+- The documentation is written in English alone.
+- Checked by requiring a page and a diagram for every term of the glossary, and by the links of [XC-10](#xc-10).
+- Sources: V. Priority: v1.
+
 ## Ergonomics
 
 ### <a name="xc-06"></a>XC-06 Importing StoupyNet changes nothing around it
@@ -86,6 +93,20 @@ A program written line after line in one file, without any `if __name__ == "__ma
 - Checked by running each of the [use cases](use-cases.md) as a plain script on the three systems.
 - Sources: HM. Priority: v1.
 
+### <a name="xc-28"></a>XC-28 The shortest program runs in a notebook
+A program of the [use cases](use-cases.md) runs cell after cell in a Jupyter notebook as it runs as a script ([XC-18](#xc-18)), on Linux, Windows and macOS.
+- Without care, a function the user wrote in a cell does not reach the processes that load the images, which must import what they run ([Python](https://docs.python.org/3/library/multiprocessing.html)).
+- The time left ([TRN-18](features/training.md#trn-18)) and the figures of a run show in the notebook.
+- Checked by running each use case as a notebook on the three systems.
+- Sources: V. Priority: v1.
+
+### <a name="xc-26"></a>XC-26 A figure reads without its colours, and comes with its numbers
+Every figure StoupyNet draws stays readable printed in grey or seen by a colour-blind reader, and the numbers it draws are saved beside it.
+- Its curves differ by their line or their marker as well as by their colour, and its scales of colour grow lighter as the value grows ([Crameri et al., 2020](https://doi.org/10.1038/s41467-020-19160-7)), as the maps do ([INF-07](features/inference.md#inf-07)).
+- With its numbers, a figure is drawn again in the style a journal asks for, without running anything.
+- Checked by drawing each figure of the use cases in grey.
+- Sources: V, L. Priority: v1.
+
 ## Installation
 
 ### <a name="xc-14"></a>XC-14 One command installs StoupyNet
@@ -97,6 +118,19 @@ One command installs StoupyNet on Linux, Windows and macOS, and nothing has to b
 - Checked on the three systems by an installation in an empty environment, followed by the light tests ([XC-02](#xc-02)).
 - Sources: TS, HM, V. Priority: v1.
 
+### <a name="xc-30"></a>XC-30 StoupyNet follows the latest versions of its libraries
+Each version of StoupyNet is tested with the latest stable versions of PyTorch, Lightning and timm at its release, takes them as the lowest it installs with, and promises nothing on earlier ones.
+- It sets no ceiling on them, so a newer one installs, and what it breaks is fixed by a new version of StoupyNet.
+- Sources: V. Priority: v1.
+
+### <a name="xc-23"></a>XC-23 A run needs no network once its files are there
+A run whose weights and data are on the machine starts and ends without any connection, and one command fetches in advance all that a run will need.
+- A server that holds the data of patients often has no way out, where a library that looks for a newer file at each start waits or fails.
+- The files fetched on one machine are copied to another as they are.
+- A run that lacks a file and has no connection stops before any training, with the name of the file and the command that fetches it.
+- Checked by the light tests, which have no network ([XC-02](#xc-02)), and by a heavy run launched with the network cut, once its files are fetched.
+- Sources: V. Priority: v1.
+
 ## Performance
 
 ### <a name="xc-12"></a>XC-12 StoupyNet answers in under a second
@@ -104,6 +138,13 @@ Importing StoupyNet, asking a command for its help or giving it a wrong setting 
 - Importing PyTorch alone takes 1.5 seconds, and with Lightning 4.3 (measured on a server), so neither is loaded before a run needs it.
 - Checked by timing these three in a fresh interpreter.
 - Sources: TS, V. Priority: v1.
+
+### <a name="xc-24"></a>XC-24 What surrounds a training costs little, and says how much
+A run spends under one tenth of its time outside the training and the scoring of its model: its checks, its record, its figures and its explained samples together.
+- Every safeguard, check and record gives in its item the share of a run it costs, as a measure, such as the saving of each epoch ([TRN-15](features/training.md#trn-15)) or the repeatable operations of a graphics card ([TRN-17](features/training.md#trn-17)).
+- The summary of a run gives the share it spent there, and what took most of it.
+- Checked on the heavy tier, on the run of [UC-01](use-cases.md#uc-01).
+- Sources: V. Priority: v1.
 
 ## Safety
 
@@ -127,6 +168,30 @@ What names a person, such as the patient of a DICOM file, an identifier column o
 - Of a DICOM file, only the fields the user names are read, since removing some attributes does not make a file anonymous ([DICOM PS3.15, annex E](https://dicom.nema.org/medical/dicom/current/output/chtml/part15/chapter_E.html)).
 - Checked by a run on data that holds a false name, and by searching for that name in the figures, the paths and the files it shares.
 - Sources: L. Priority: v1.
+
+### <a name="xc-22"></a>XC-22 Nothing leaves the machine unasked
+StoupyNet sends nothing over the network, neither figures on its use nor data, unless the user names where: a tracking server ([TRK-07](features/tracking.md#trk-07)) or an image server ([IFC-04](interfaces.md#ifc-04)).
+- During a run, it also turns off what the libraries beneath send by themselves, such as the figures the Hugging Face libraries collect on their use ([documentation](https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables)).
+- A download is the only connection it opens by itself, and it says what it fetches and from where.
+- Checked by running the use cases with every connection refused but the ones they name.
+- Sources: V, L. Priority: v1.
+
+### <a name="xc-29"></a>XC-29 A download is checked before it is read
+A file StoupyNet downloads, such as pretrained weights or an example [dataset](glossary.md#dataset), is checked against the digest that its source or StoupyNet states, and a file that differs is refused.
+- A download cut short is never read as it is: it goes on from where it stopped, or starts again.
+- Checked by handing over a file changed by one byte, which must be refused.
+- Sources: V. Priority: v1.
+
+## Licences
+
+### <a name="xc-25"></a>XC-25 Nothing in StoupyNet carries a licence that MIT cannot hold
+Every library StoupyNet requires, and every piece of code it takes from another project, has a licence that lets StoupyNet stay under MIT.
+- A library under the GPL binds the programs that use it to a compatible licence ([GNU](https://www.gnu.org/licenses/gpl-faq.html#IfLibraryIsGPL)), so one such dependency would bind every user of StoupyNet.
+- A library that one part installs on request ([XC-14](#xc-14)) is checked the same way.
+- Code taken from another project names its source and its licence where it stands.
+- Pretrained weights and example datasets state theirs apart ([TRN-04](features/training.md#trn-04), [DAT-34](features/data.md#dat-34)), since they are downloaded and never shipped.
+- Checked at each release by listing the licence of every installed library against the accepted ones.
+- Sources: V. Priority: v1.
 
 ## Tests
 
