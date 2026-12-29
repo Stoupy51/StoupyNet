@@ -281,8 +281,13 @@ A run that segments volumes and names no network trains a residual U-Net from ra
 - Sources: L. Priority: v1.
 
 ### <a name="trn-29"></a>TRN-29 A volume is classified
-A volume is classified through its slices read together as a group ([TRN-20](#trn-20)), or by a network of three dimensions, and [Q-15](../open-questions.md#q-15) says which one a run takes when it names none.
-- Read as a group, the slices take a pretrained backbone and say which ones made the answer ([INT-01](interpretation.md#int-01)), but lose their order.
+A run that classifies volumes and names no network reads the slices of each volume together as a group ([TRN-20](#trn-20)), through a frozen pretrained backbone, and joins them by their mean. A network of three dimensions is one name away.
+- Measured on the six sets of volumes of [MedMNIST](https://arxiv.org/abs/2110.14795) at 64 voxels a side, with their published splits, three seeds and an RTX 3060: the slices reach a mean area under the ROC curve of 0.858, in 2 minutes and under 0.7 GB of graphics memory. A ResNet-18 of three dimensions reaches 0.885 from random weights and 0.883 from weights learned on videos, in about ten times as long and 4.5 GB.
+- The network of three dimensions leads on five sets, by 1.5 to 7 points, and the summary of a run says so with the name that turns it on. On the sixth, the weights learned on videos read 0.66 against 0.76 for the slices.
+- Under the protocol of a run that sets nothing ([SPL-13](splitting.md#spl-13)), the features of the slices are extracted once for the five folds and the final model ([DAT-35](data.md#dat-35)), while a network of three dimensions trains six times.
+- The mean rather than a weight learned for each slice, which reads 0.859 on the same sets and is one name away ([TRN-21](#trn-21)).
+- A slice that shows nothing is left out, as the empty parts of a large image are ([DAT-39](data.md#dat-39)): it gives the same features in every volume, and a learned weight then settles on it, which brought the area under the ROC curve of one set to 0.5.
+- Read as a group, the slices say which ones made the answer ([INT-01](interpretation.md#int-01)), but lose their order.
 - Task: classification.
 - Sources: L. Priority: v1.
 
