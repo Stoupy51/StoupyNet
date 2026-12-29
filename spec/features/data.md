@@ -383,6 +383,27 @@ The user can declare a dataset frozen, and checking its stored results then look
 - A file added, removed or renamed is still detected, and a file rewritten in place is not.
 - Sources: V. Priority: v1.
 
+## Loading speed
+
+### <a name="dat-55"></a>DAT-55 Loading keeps up with the model
+A run loads its samples fast enough that the graphics card does not wait for them, with nothing for the user to set.
+- The run gives the share of its time the card spent waiting for samples ([TRN-14](training.md#trn-14)), and above one tenth it says what would lower it.
+- How many processes load follows what the model takes and what one process gives, never the number of processors alone. On a Ryzen 5 3600 under Windows, where importing the libraries takes 7 seconds, the first batch comes after 12 seconds with 2 loading processes, 43 with 6 and 76 with 12. Two of them already give 1,013 images a second, from JPEG files of 320 pixels resized to 224, when a ConvNeXt-Tiny takes about 250 to train on an RTX 3060 and 840 to predict.
+- The loading processes start once, and serve every epoch and every fold of the run.
+- A rehearsal ([TRN-06](training.md#trn-06)) starts none, and neither does a dataset that already sits in memory.
+- Pixels cross to the card as the whole numbers their file holds, and are scaled there: from 2 to 12 processes, that gives 1.6 to 2.4 times as many images a second as scaling them before.
+- Memory locked for faster copies to the card stays off: it gives 3 to 4% more images a second, and filled the memory of a machine on large datasets.
+- What only predicts has a batch size of its own, since it keeps no gradient.
+- Features stored for a frozen backbone ([DAT-35](#dat-35)) stay in memory within a budget the user sets, read by no loading process, and the folds of a run share them.
+- Checked on the heavy tier by training a ConvNeXt-Tiny from files, which must reach nine tenths of the images a second it reaches from the memory of the card.
+- Sources: TS, HM. Priority: v1.
+
+### <a name="dat-56"></a>DAT-56 Images are decoded on the graphics card
+Images in a format the graphics card decodes, such as JPEG, are decoded there, and no loading process starts.
+- On an RTX 3060, it gives 1,076 images a second from its first batch on, against 351 for one core of a Ryzen 5 3600, and against the 12 seconds two loading processes take to start ([DAT-55](#dat-55)).
+- It serves some formats only, and takes from the card time that the model would use: [Q-17](../open-questions.md#q-17) says whether a run takes it without being asked.
+- Sources: V, L. Priority: v1.
+
 ## Checks before training
 
 ### <a name="dat-25"></a>DAT-25 Two groups of the same name stop the run

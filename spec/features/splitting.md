@@ -29,7 +29,8 @@ IDs: `SPL`.
 - The number of folds, the validation share and the test share each win for their own part: a test share keeps 5 folds on the rest ([SPL-06](#spl-06)), and a validation share takes the place of the folds ([TRN-08](training.md#trn-08)).
 - A validation share alone gives no final score, since it chose the epoch ([INV-15](../invariants.md#inv-15)). One training keeps a final score with a validation share and a test share together, or with a number of epochs set in advance and a test share alone.
 - Five rather than ten: out-of-fold scores cover the same groups whatever the number of folds, and ten folds double the cost. Three folds vary too much ([scikit-learn](https://scikit-learn.org/stable/whats_new/v0.20.html)).
-- It costs 6 trainings to launch, and at most 5 times the computation of a full one, since each fold reads four fifths of the data.
+- It costs 6 trainings to launch, and about 5 times the computation of a full one, since each fold reads four fifths of the data.
+- Measured on ConvNeXt-Tiny with 780 images of 224 pixels, 20 epochs, an RTX 3060 and a Ryzen 5 3600, the images held in the memory of the card so that no disk takes part: 347 seconds against 67 to 72 for one training on every image, each fold scored at each epoch. One training on three fifths, with a validation share and a test share, takes 45 seconds.
 - Sources: V, L. Priority: v1. Key behaviour.
 
 ### <a name="spl-14"></a>SPL-14 A run states its protocol before it trains
